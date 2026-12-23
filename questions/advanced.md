@@ -1,67 +1,67 @@
-# Advanced Agentic AI Interview Questions
+# 고급 에이전틱 AI 면접 질문
 
-Use these questions to practice production architecture, safety, and rollout decisions.
+프로덕션 아키텍처, 안전, 롤아웃 결정을 연습하는 질문입니다.
 
-## 1. When would you choose a deterministic workflow over an agent?
+## 1. 에이전트 대신 결정론적 워크플로를 선택하는 경우는 언제인가요?
 
-**Answer:** Choose a workflow when steps are known, correctness requires predictable transitions, or compliance demands explicit control. Add agentic decisions only where observations genuinely make the next step uncertain.
+**답변:** 단계가 알려져 있거나, 정확성을 위해 예측 가능한 전이가 필요하거나, 규정 준수를 위해 명시적 통제가 요구될 때 워크플로를 선택합니다. 관찰 결과 때문에 다음 단계가 실제로 불확실해지는 곳에만 에이전틱한 결정을 추가합니다.
 
-**What this tests:** Resisting unnecessary agent complexity.
+**평가 포인트:** 불필요한 에이전트 복잡성을 경계하는지 봅니다.
 
-**Follow-up:** How would you combine a deterministic outer workflow with agentic inner steps?
+**후속 질문:** 결정론적인 외부 워크플로와 에이전틱한 내부 단계를 어떻게 결합하겠습니까?
 
-## 2. How would you design a reliable agent for consequential actions?
+## 2. 중대한 액션을 수행하는 신뢰할 수 있는 에이전트를 어떻게 설계하겠습니까?
 
-**Answer:** Separate planning from execution, expose least-privilege tools, validate against current authorization, preview mutations, require action-bound approval, use idempotency, preserve an audit trail, and default to deny on uncertainty.
+**답변:** 계획과 실행을 분리하고, 최소 권한의 도구를 제공하고, 현재 인가 상태를 기준으로 검증하고, 변경 사항을 미리 보여 주고, 해당 액션에 결부된 승인을 요구하고, 멱등성을 적용하고, 감사 추적을 보존하며, 불확실할 때는 기본적으로 거부합니다.
 
-**What this tests:** End-to-end safety architecture.
+**평가 포인트:** 엔드투엔드 안전 아키텍처를 봅니다.
 
-## 3. How do you evaluate an agent when multiple trajectories can be correct?
+## 3. 여러 궤적이 모두 정답일 수 있을 때 에이전트를 어떻게 평가하나요?
 
-**Answer:** Score invariant outcomes and constraints rather than one exact path. Combine task success with policy checks, allowed tool sets, argument correctness, efficiency bounds, and human or calibrated judge rubrics.
+**답변:** 하나의 정확한 경로가 아니라 변하지 않아야 하는 결과와 제약을 채점합니다. 작업 성공 여부를 정책 검사, 허용된 도구 집합, 인자의 정확성, 효율성 한도, 사람 또는 보정된 심판의 루브릭과 결합합니다.
 
-**What this tests:** Evaluation beyond exact match.
+**평가 포인트:** 완전 일치를 넘어서는 평가를 봅니다.
 
-## 4. How would you detect and diagnose agent loops in production?
+## 4. 프로덕션에서 에이전트의 무한 반복을 어떻게 감지하고 진단하겠습니까?
 
-**Answer:** Alert on high step counts, repeated action signatures, rising cost, and time-budget exhaustion. Use traces to inspect state changes, observation handling, tool errors, and model-version shifts, then add the incident to regression evals.
+**답변:** 많은 단계 수, 반복되는 액션 시그니처, 증가하는 비용, 시간 예산 소진에 알림을 설정합니다. 트레이스로 상태 변화, 관찰 결과 처리, 도구 오류, 모델 버전 변화를 점검한 다음 해당 인시던트를 회귀 평가에 추가합니다.
 
-**What this tests:** Operational detection and feedback loops.
+**평가 포인트:** 운영상의 감지와 피드백 루프를 봅니다.
 
-## 5. How would you roll out a new model in an existing agent system?
+## 5. 기존 에이전트 시스템에 새 모델을 어떻게 롤아웃하겠습니까?
 
-**Answer:** Replay a versioned offline suite, compare safety and task slices, shadow production traffic where allowed, canary a small cohort, monitor outcome and trajectory metrics, and keep an immediate model-routing rollback.
+**답변:** 버전 관리되는 오프라인 테스트 모음을 다시 실행하고, 안전성과 작업별 슬라이스를 비교하고, 허용되는 범위에서 프로덕션 트래픽으로 섀도 테스트를 하고, 소규모 집단에 카나리 배포를 하고, 결과 지표와 궤적 지표를 모니터링하며, 모델 라우팅을 즉시 롤백할 수단을 유지합니다.
 
-**What this tests:** Controlled deployment and versioning.
+**평가 포인트:** 통제된 배포와 버전 관리를 봅니다.
 
-## 6. How do you defend an agentic RAG system against poisoned documents?
+## 6. 오염된 문서로부터 에이전틱 RAG 시스템을 어떻게 방어하나요?
 
-**Answer:** Authenticate ingestion sources, preserve provenance, scan and quarantine suspicious content, apply document-level permissions, isolate retrieved text from instructions, restrict tools independently, and evaluate injection cases.
+**답변:** 수집 출처를 인증하고, 출처 정보를 보존하고, 의심스러운 콘텐츠를 스캔해 격리하고, 문서 수준의 권한을 적용하고, 검색된 텍스트를 지시와 분리하고, 도구를 독립적으로 제한하며, 인젝션 사례를 평가합니다.
 
-**What this tests:** Supply-chain and prompt-injection threat modeling.
+**평가 포인트:** 공급망과 프롬프트 인젝션에 대한 위협 모델링을 봅니다.
 
-## 7. How would you resolve contradictory long-term memories?
+## 7. 서로 모순되는 장기 메모리를 어떻게 해결하겠습니까?
 
-**Answer:** Rank by authoritative source, recency, explicit user correction, and scope. Preserve provenance, avoid silently merging contradictions, and ask for clarification when the conflict affects an important decision.
+**답변:** 출처의 권위, 최신성, 사용자의 명시적 정정, 범위를 기준으로 순위를 매깁니다. 출처 정보를 보존하고, 모순을 조용히 병합하지 않으며, 충돌이 중요한 결정에 영향을 줄 때는 추가 설명을 요청합니다.
 
-**What this tests:** State consistency and uncertainty policy.
+**평가 포인트:** 상태 일관성과 불확실성 정책을 봅니다.
 
-## 8. How do you balance cost, latency, and quality in an agent?
+## 8. 에이전트에서 비용, 지연 시간, 품질의 균형을 어떻게 맞추나요?
 
-**Answer:** Set budgets per workflow, route simple steps to cheaper models, reduce context, parallelize independent reads, cache safe results, cap retries, and reserve expensive models or rerankers for cases where evals show measurable benefit.
+**답변:** 워크플로별로 예산을 정하고, 단순한 단계는 저렴한 모델로 보내고, 컨텍스트를 줄이고, 독립적인 읽기를 병렬화하고, 안전한 결과를 캐시하고, 재시도에 상한을 둡니다. 비싼 모델이나 리랭커는 평가에서 측정 가능한 이점이 드러난 경우에만 사용합니다.
 
-**What this tests:** Quantitative systems tradeoffs.
+**평가 포인트:** 정량적인 시스템 트레이드오프를 봅니다.
 
-## 9. What is the risk of using the same model as both agent and judge?
+## 9. 같은 모델을 에이전트와 심판으로 함께 사용하면 어떤 위험이 있나요?
 
-**Answer:** Correlated biases can make the judge reward the agent's style or repeat the same reasoning error. Use deterministic checks, alternate judges, blinded ordering, and human calibration for high-impact dimensions.
+**답변:** 상관된 편향 때문에 심판이 에이전트의 스타일에 높은 점수를 주거나 같은 추론 오류를 반복할 수 있습니다. 영향이 큰 평가 항목에는 결정론적 검사, 다른 심판 모델, 순서 블라인드 처리, 사람에 의한 보정을 사용합니다.
 
-**What this tests:** Measurement validity.
+**평가 포인트:** 측정의 타당성을 봅니다.
 
-## 10. Design the incident response for an agent that executed the wrong action.
+## 10. 잘못된 액션을 실행한 에이전트에 대한 인시던트 대응을 설계해 보세요.
 
-**Answer:** Stop or restrict the workflow, contain credentials and side effects, preserve traces, identify affected users, remediate the action, determine the failed control, add a regression case, patch the runtime guardrail, and roll out through a controlled gate.
+**답변:** 워크플로를 중지하거나 제한하고, 자격 증명과 부수 효과의 확산을 막고, 트레이스를 보존하고, 영향받은 사용자를 파악하고, 액션의 결과를 바로잡고, 어떤 통제가 실패했는지 밝히고, 회귀 사례를 추가하고, 런타임 가드레일을 수정한 뒤 통제된 게이트를 거쳐 롤아웃합니다.
 
-**What this tests:** Production ownership across technical and user impact.
+**평가 포인트:** 기술적 영향과 사용자 영향을 아우르는 프로덕션 책임 의식을 봅니다.
 
-Return to the [roadmap](../roadmap.md) or review [guardrails](../topics/guardrails.md), [evals](../topics/evals.md), and [observability](../topics/observability.md).
+[로드맵](../roadmap.md)으로 돌아가거나 [가드레일](../topics/guardrails.md), [평가](../topics/evals.md), [관측 가능성](../topics/observability.md)을 복습하세요.

@@ -1,47 +1,47 @@
-# Contributing
+# 기여 가이드
 
-Thanks for helping improve this roadmap.
+이 로드맵의 개선에 도움을 주셔서 감사합니다.
 
-## Good contributions
+## 좋은 기여의 예
 
-- New interview questions with concise answers
-- Corrections or clearer explanations
-- Real-world agent failure cases
-- Small, dependency-free examples
-- Practical diagrams
-- Better evaluation or safety checklists
+- 간결한 답변이 포함된 새로운 면접 질문
+- 오류 수정이나 더 명확한 설명
+- 실제 에이전트 실패 사례
+- 외부 의존성이 없는 작은 예제
+- 실용적인 다이어그램
+- 더 나은 평가 또는 안전 체크리스트
 
-Do not copy content from books, paid courses, blogs, interview platforms, private interview loops, or other copyrighted sources.
+책, 유료 강의, 블로그, 면접 플랫폼, 비공개 면접 과정, 그 밖의 저작권이 있는 출처의 콘텐츠를 복사하지 마세요.
 
-## Adding a question
+## 질문 추가하기
 
-Include:
+다음을 포함하세요.
 
-1. The question
-2. A concise answer
-3. **What this tests**
-4. An optional follow-up when it adds a meaningful second layer
+1. 질문
+2. 간결한 답변
+3. **평가 포인트**
+4. 의미 있는 두 번째 층위를 더할 때 선택적으로 넣는 후속 질문
 
-Place the question at the lowest difficulty that matches the reasoning required:
+필요한 추론 수준에 맞는 가장 낮은 난이도에 질문을 배치하세요.
 
-- Beginner: definitions and basic control flow
-- Intermediate: implementation and failure handling
-- Advanced: architecture, safety, operations, and tradeoffs
+- 초급: 정의와 기본 제어 흐름
+- 중급: 구현과 실패 처리
+- 고급: 아키텍처, 안전, 운영, 트레이드오프
 
-## Adding an example
+## 예제 추가하기
 
-Examples should:
+예제는 다음을 충족해야 합니다.
 
-- Run on Python 3.10 or newer
-- Use the standard library unless a dependency is essential to the lesson
-- Be deterministic and safe to run locally
-- State which parts are simplified
-- Include tests for important behavior
-- Avoid real credentials, network calls, and paid services
+- Python 3.10 이상에서 실행될 것
+- 학습 내용에 의존성이 꼭 필요한 경우가 아니라면 표준 라이브러리를 사용할 것
+- 결정론적이고 로컬에서 안전하게 실행할 수 있을 것
+- 어떤 부분을 단순화했는지 밝힐 것
+- 중요한 동작에 대한 테스트를 포함할 것
+- 실제 자격 증명, 네트워크 호출, 유료 서비스를 피할 것
 
-## Local validation
+## 로컬 검증
 
-Run:
+다음을 실행하세요.
 
 ```bash
 python3 -m unittest discover -s examples -p 'test_*.py' -v
@@ -51,12 +51,12 @@ python3 examples/tool-retry-example.py
 python3 examples/rag-eval-example.py
 ```
 
-Also check that new Markdown links resolve and that no placeholder text remains.
+새로 추가한 Markdown 링크가 올바르게 연결되는지, 자리표시자 텍스트가 남아 있지 않은지도 확인하세요.
 
-## Writing guidelines
+## 작성 지침
 
-- Prefer framework-neutral explanations.
-- Explain tradeoffs and failure modes.
-- Distinguish model behavior from runtime enforcement.
-- Do not claim one architecture is universally correct.
-- Keep AgenticPrep links relevant and secondary to the educational content.
+- 프레임워크 중립적인 설명을 우선합니다.
+- 트레이드오프와 실패 양상을 설명합니다.
+- 모델의 동작과 런타임의 강제 통제를 구분합니다.
+- 하나의 아키텍처가 언제나 옳다고 주장하지 않습니다.
+- AgenticPrep 링크는 관련성이 있을 때만 넣고, 교육 콘텐츠보다 앞세우지 않습니다.

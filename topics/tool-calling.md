@@ -1,65 +1,65 @@
-# Tool Calling
+# 도구 호출
 
-Tool calling allows a model to request external data or actions through a structured interface. The runtime validates the request, enforces permissions, executes the tool, and returns an observation.
+도구 호출을 이용하면 모델이 구조화된 인터페이스를 통해 외부 데이터나 액션을 요청할 수 있습니다. 런타임은 요청을 검증하고, 권한을 강제하고, 도구를 실행하고, 관찰 결과를 반환합니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- How you design names, descriptions, and schemas
-- Validation before execution
-- Retry, timeout, and error-classification policy
-- Idempotency for mutating calls
-- Permissions and approval for consequential actions
-- How the model chooses among similar tools
+- 이름, 설명, 스키마를 설계하는 방법
+- 실행 전 검증
+- 재시도, 타임아웃, 오류 분류 정책
+- 변경 호출의 멱등성
+- 중대한 액션에 대한 권한과 승인
+- 모델이 비슷한 도구 중에서 선택하는 방식
 
-## Core concepts
+## 핵심 개념
 
-- **Schema:** define typed parameters, required fields, constraints, and descriptions.
-- **Dispatch:** map an allowed tool name to a known implementation.
-- **Validation:** reject unknown fields, invalid types, and business-rule violations.
-- **Idempotency:** make repeated mutations safe with request keys or deduplication.
-- **Retry policy:** retry only transient failures and bound every attempt.
-- **Result normalization:** give the model predictable success and error shapes.
+- **스키마:** 타입이 지정된 매개변수, 필수 필드, 제약, 설명을 정의합니다.
+- **디스패치:** 허용된 도구 이름을 알려진 구현에 연결합니다.
+- **검증:** 알 수 없는 필드, 유효하지 않은 타입, 비즈니스 규칙 위반을 거부합니다.
+- **멱등성:** 요청 키나 중복 제거로 반복된 변경 작업을 안전하게 만듭니다.
+- **재시도 정책:** 일시적 실패만 재시도하고 모든 시도에 한계를 둡니다.
+- **결과 정규화:** 모델에 예측 가능한 성공 및 오류 형식을 제공합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### What makes a good tool schema?
+### 좋은 도구 스키마의 조건은 무엇인가요?
 
-Use a specific verb-noun name, explain when the tool should be called, constrain parameters, and distinguish required from optional fields. Descriptions should resolve ambiguity rather than restate parameter names.
+구체적인 동사-명사 형태의 이름을 쓰고, 도구를 언제 호출해야 하는지 설명하고, 매개변수를 제약하고, 필수 필드와 선택 필드를 구분합니다. 설명은 매개변수 이름을 되풀이하는 것이 아니라 모호함을 해소해야 합니다.
 
-### When should a failed tool call be retried?
+### 실패한 도구 호출은 언제 재시도해야 하나요?
 
-Retry temporary failures such as timeouts, connection resets, and rate limits when the operation is safe to repeat. Do not retry invalid input, denied permissions, or business-rule errors without changing the request.
+작업을 반복해도 안전하다면 타임아웃, 연결 재설정, 속도 제한 같은 일시적 실패를 재시도합니다. 유효하지 않은 입력, 거부된 권한, 비즈니스 규칙 오류는 요청을 바꾸지 않은 채 재시도하지 않습니다.
 
-### How do you make a mutating tool safe?
+### 변경 도구를 어떻게 안전하게 만드나요?
 
-Validate authorization and arguments, require confirmation for risky operations, use an idempotency key, record an audit event, and return the authoritative result. Never rely on the model to enforce those controls.
+인가와 인자를 검증하고, 위험한 작업에는 확인을 요구하고, 멱등성 키를 사용하고, 감사 이벤트를 기록하고, 권위 있는 결과를 반환합니다. 이러한 통제의 집행을 절대 모델에 의존하지 않습니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Ambiguous or overlapping tool descriptions
-- Schema accepts more input than the implementation
-- Raw user input reaches SQL, shell, or file paths
-- Blind retries duplicate a charge, message, or database write
-- Tool timeout consumes the entire agent budget
-- Sensitive tool output is copied into model context
-- The agent can call tools outside the user's permissions
+- 도구 설명이 모호하거나 서로 겹침
+- 스키마가 구현보다 더 많은 입력을 허용함
+- 사용자의 원시 입력이 SQL, 셸, 파일 경로에 도달함
+- 무분별한 재시도로 청구, 메시지, 데이터베이스 쓰기가 중복됨
+- 도구 타임아웃이 에이전트의 전체 예산을 소모함
+- 민감한 도구 출력이 모델 컨텍스트로 복사됨
+- 에이전트가 사용자의 권한을 벗어난 도구를 호출할 수 있음
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Use clear, non-overlapping tool descriptions.
-- [ ] Validate schema and domain rules.
-- [ ] Apply per-user authorization.
-- [ ] Classify tools by risk.
-- [ ] Define timeout and retry policy.
-- [ ] Protect mutations with idempotency.
-- [ ] Normalize errors without exposing secrets.
-- [ ] Log tool name, arguments policy, result status, and duration.
+- [ ] 명확하고 서로 겹치지 않는 도구 설명을 사용한다.
+- [ ] 스키마와 도메인 규칙을 검증한다.
+- [ ] 사용자별 인가를 적용한다.
+- [ ] 도구를 위험도에 따라 분류한다.
+- [ ] 타임아웃과 재시도 정책을 정의한다.
+- [ ] 멱등성으로 변경 작업을 보호한다.
+- [ ] 비밀 정보를 노출하지 않으면서 오류를 정규화한다.
+- [ ] 도구 이름, 인자 정책, 결과 상태, 소요 시간을 로그로 남긴다.
 
-## Related resources
+## 관련 자료
 
-- [Retry example](../examples/tool-retry-example.py)
-- [Agent loops](agent-loops.md)
-- [Guardrails](guardrails.md)
-- [Intermediate questions](../questions/intermediate.md)
+- [재시도 예제](../examples/tool-retry-example.py)
+- [에이전트 루프](agent-loops.md)
+- [가드레일](guardrails.md)
+- [중급 질문](../questions/intermediate.md)
 
-For deeper learning and coding practice, see [Tool creation on AgenticPrep](https://www.agenticprep.io/curriculum/tool-creation).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 도구 제작](https://www.agenticprep.io/curriculum/tool-creation)을 참고하세요.

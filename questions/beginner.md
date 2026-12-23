@@ -1,65 +1,65 @@
-# Beginner Agentic AI Interview Questions
+# 초급 에이전틱 AI 면접 질문
 
-Use these questions to check definitions and basic control flow.
+정의와 기본 제어 흐름을 점검하는 질문입니다.
 
-## 1. What is an agent loop?
+## 1. 에이전트 루프란 무엇인가요?
 
-**Answer:** An agent loop repeatedly asks a model for the next action, executes an allowed action in the application runtime, returns the observation to the model, and stops when a termination condition is met.
+**답변:** 에이전트 루프는 모델에 다음 액션을 반복해서 묻고, 허용된 액션을 애플리케이션 런타임에서 실행하고, 관찰 결과를 모델에 돌려주며, 종료 조건이 충족되면 멈춥니다.
 
-**What this tests:** Whether you understand that the runtime owns execution and control flow.
+**평가 포인트:** 실행과 제어 흐름을 런타임이 소유한다는 점을 이해하는지 봅니다.
 
-## 2. What is the ReAct pattern?
+## 2. ReAct 패턴이란 무엇인가요?
 
-**Answer:** ReAct alternates reasoning and acting: the model evaluates the current state, selects an action, receives an observation, and repeats until it can answer.
+**답변:** ReAct는 추론과 행동을 번갈아 수행합니다. 모델은 현재 상태를 평가하고, 액션을 선택하고, 관찰 결과를 받으며, 답할 수 있을 때까지 이를 반복합니다.
 
-**What this tests:** Familiarity with the basic reasoning-and-tool-use cycle.
+**평가 포인트:** 추론과 도구 사용의 기본 순환을 잘 아는지 봅니다.
 
-## 3. Why do agents need stop conditions?
+## 3. 에이전트에 중지 조건이 필요한 이유는 무엇인가요?
 
-**Answer:** Without stop conditions, an agent may repeat actions, consume unbounded tokens, increase cost, or perform unnecessary operations. Use final-answer detection plus hard step, time, and cost limits.
+**답변:** 중지 조건이 없으면 에이전트가 액션을 반복하거나, 토큰을 무제한으로 소비하거나, 비용을 늘리거나, 불필요한 작업을 수행할 수 있습니다. 최종 답변 감지와 함께 단계, 시간, 비용에 대한 엄격한 한도를 사용해야 합니다.
 
-**What this tests:** Awareness of bounded execution.
+**평가 포인트:** 실행에 한계를 두어야 한다는 인식이 있는지 봅니다.
 
-## 4. What is tool calling?
+## 4. 도구 호출이란 무엇인가요?
 
-**Answer:** Tool calling is a structured request from a model to use an external function or service. The application validates and executes the request; the model does not execute it directly.
+**답변:** 도구 호출은 외부 함수나 서비스를 사용하겠다는 모델의 구조화된 요청입니다. 애플리케이션이 요청을 검증하고 실행하며, 모델이 직접 실행하지는 않습니다.
 
-**What this tests:** The model-runtime boundary.
+**평가 포인트:** 모델과 런타임의 경계를 이해하는지 봅니다.
 
-## 5. Why are tool schemas important?
+## 5. 도구 스키마가 중요한 이유는 무엇인가요?
 
-**Answer:** Schemas describe available tools and constrain their arguments. They improve tool selection, enable validation, and create a stable contract between the model and runtime.
+**답변:** 스키마는 사용 가능한 도구를 설명하고 인자를 제약합니다. 도구 선택을 개선하고, 검증을 가능하게 하며, 모델과 런타임 사이에 안정적인 계약을 만듭니다.
 
-**What this tests:** Understanding of structured interfaces.
+**평가 포인트:** 구조화된 인터페이스에 대한 이해를 봅니다.
 
-## 6. What is the difference between context and memory?
+## 6. 컨텍스트와 메모리의 차이는 무엇인가요?
 
-**Answer:** Context is the information sent to a model for one call. Memory is the system that decides what information to store, retrieve, summarize, update, and place into future context.
+**답변:** 컨텍스트는 한 번의 호출에서 모델에 보내는 정보입니다. 메모리는 어떤 정보를 저장하고, 검색하고, 요약하고, 갱신하고, 이후 컨텍스트에 넣을지 결정하는 시스템입니다.
 
-**What this tests:** Whether you avoid treating the context window as durable storage.
+**평가 포인트:** 컨텍스트 윈도를 영구 저장소로 취급하지 않는지 봅니다.
 
-## 7. What is RAG?
+## 7. RAG란 무엇인가요?
 
-**Answer:** Retrieval-augmented generation retrieves relevant external evidence at query time and includes it in model context before generation.
+**답변:** 검색 증강 생성(RAG)은 쿼리 시점에 관련 외부 근거를 검색해 생성 전에 모델 컨텍스트에 포함합니다.
 
-**What this tests:** The basic retrieval-then-generation pipeline.
+**평가 포인트:** 검색 후 생성하는 기본 파이프라인을 아는지 봅니다.
 
-## 8. Can RAG still hallucinate?
+## 8. RAG를 써도 환각이 발생할 수 있나요?
 
-**Answer:** Yes. Retrieval can return weak or stale evidence, and the model can ignore or misinterpret good evidence. Grounding, citation checks, thresholds, and evals are still required.
+**답변:** 예. 검색이 약하거나 오래된 근거를 반환할 수 있고, 모델이 좋은 근거를 무시하거나 잘못 해석할 수도 있습니다. 근거 기반 생성, 인용 확인, 임계값, 평가가 여전히 필요합니다.
 
-**What this tests:** Whether you understand RAG's limits.
+**평가 포인트:** RAG의 한계를 이해하는지 봅니다.
 
-## 9. What is a golden eval dataset?
+## 9. 골든 평가 데이터셋이란 무엇인가요?
 
-**Answer:** It is a versioned collection of representative inputs with expected outputs, labels, or scoring rubrics used to compare system versions.
+**답변:** 시스템 버전을 비교하는 데 사용하는, 기대 출력·레이블·채점 루브릭이 딸린 대표 입력을 버전 관리하며 모아 둔 것입니다.
 
-**What this tests:** Basic evaluation vocabulary and regression thinking.
+**평가 포인트:** 기본적인 평가 용어와 회귀 관점의 사고를 봅니다.
 
-## 10. Why is observability important for agents?
+## 10. 에이전트에 관측 가능성이 중요한 이유는 무엇인가요?
 
-**Answer:** Agent failures span models, retrieval, tools, and policies. Traces and metrics show which step failed, what context was used, how long it took, and what it cost.
+**답변:** 에이전트의 실패는 모델, 검색, 도구, 정책에 걸쳐 발생합니다. 트레이스와 지표는 어느 단계가 실패했는지, 어떤 컨텍스트가 사용되었는지, 시간이 얼마나 걸렸는지, 비용이 얼마였는지 보여 줍니다.
 
-**What this tests:** Production debugging awareness.
+**평가 포인트:** 프로덕션 디버깅에 대한 인식을 봅니다.
 
-Next: [Intermediate questions](intermediate.md) or return to the [roadmap](../roadmap.md).
+다음: [중급 질문](intermediate.md)으로 이동하거나 [로드맵](../roadmap.md)으로 돌아가세요.

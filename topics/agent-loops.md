@@ -1,63 +1,63 @@
-# Agent Loops
+# 에이전트 루프
 
-An agent loop lets a model repeatedly choose an action, observe the result, update its state, and decide what to do next. The application—not the model—owns this control flow.
+에이전트 루프는 모델이 액션을 선택하고, 결과를 관찰하고, 상태를 갱신하고, 다음에 할 일을 결정하는 과정을 반복하게 합니다. 이 제어 흐름을 소유하는 것은 모델이 아니라 애플리케이션입니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- Whether you can separate model decisions from runtime execution
-- How you represent state and observations
-- Which stop conditions prevent runaway execution
-- How the loop recovers from malformed actions or failed tools
-- When a deterministic workflow is safer than an open-ended agent
+- 모델의 결정과 런타임의 실행을 분리할 수 있는지
+- 상태와 관찰 결과를 어떻게 표현하는지
+- 어떤 중지 조건이 폭주를 막는지
+- 형식이 잘못된 액션이나 도구 실패에서 루프가 어떻게 복구되는지
+- 결정론적 워크플로가 개방형 에이전트보다 안전한 경우는 언제인지
 
-## Core concepts
+## 핵심 개념
 
-- **ReAct:** alternate reasoning, action, and observation.
-- **State:** retain the goal, messages, tool results, budgets, and approvals needed for the next decision.
-- **Termination:** stop on a valid final answer, maximum steps, time or cost budget, cancellation, or unrecoverable failure.
-- **Repeated-action detection:** catch identical tool calls that indicate the agent is stuck.
-- **Fallback:** return a bounded failure, ask a clarifying question, or escalate to a human.
+- **ReAct:** 추론, 행동, 관찰을 번갈아 수행합니다.
+- **상태:** 다음 결정에 필요한 목표, 메시지, 도구 결과, 예산, 승인을 유지합니다.
+- **종료:** 유효한 최종 답변, 최대 단계 수, 시간 또는 비용 예산, 취소, 복구 불가능한 실패에서 멈춥니다.
+- **반복 액션 감지:** 에이전트가 막혔음을 나타내는 동일한 도구 호출을 포착합니다.
+- **폴백:** 한계가 정해진 실패를 반환하거나, 추가 설명을 요청하거나, 사람에게 에스컬레이션합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### How do you prevent an agent from running forever?
+### 에이전트가 무한히 실행되는 것을 어떻게 막나요?
 
-Use layered termination: a model-selected final answer plus hard runtime limits for steps, wall-clock time, tokens, and cost. Detect repeated actions and support external cancellation. Return a clear stopped state instead of silently truncating the run.
+종료 조건을 여러 겹으로 둡니다. 모델이 선택하는 최종 답변에 더해 단계, 실제 경과 시간, 토큰, 비용에 대한 엄격한 런타임 한도를 적용합니다. 반복되는 액션을 감지하고 외부 취소를 지원합니다. 실행을 말없이 잘라 내지 말고 중지되었다는 상태를 명확히 반환합니다.
 
-### What should happen after a malformed model action?
+### 모델이 형식이 잘못된 액션을 내면 어떻게 해야 하나요?
 
-Validate the action against the allowed response schema. Return a structured observation that explains the validation error and allow a small correction budget. Stop or fall back after repeated invalid responses.
+허용된 응답 스키마에 맞는지 액션을 검증합니다. 검증 오류를 설명하는 구조화된 관찰 결과를 반환하고 소규모의 수정 기회를 허용합니다. 유효하지 않은 응답이 반복되면 중지하거나 폴백합니다.
 
-### When should you avoid an agent loop?
+### 에이전트 루프를 피해야 하는 경우는 언제인가요?
 
-Prefer a deterministic workflow when the steps are known, compliance requires predictable execution, or model flexibility adds little value. Agents are useful when the next action genuinely depends on intermediate observations.
+단계가 알려져 있거나, 규정 준수를 위해 예측 가능한 실행이 필요하거나, 모델의 유연성이 주는 가치가 적다면 결정론적 워크플로가 낫습니다. 에이전트는 다음 액션이 중간 관찰 결과에 실제로 좌우될 때 유용합니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- No hard stop condition
-- Tool result is not appended to state
-- Same action repeats without progress
-- Unknown tools execute through unsafe dynamic dispatch
-- Errors are converted into misleading success messages
-- Context grows without token budgeting
-- A user cancellation request is ignored
+- 엄격한 중지 조건이 없음
+- 도구 결과가 상태에 추가되지 않음
+- 진전 없이 같은 액션이 반복됨
+- 안전하지 않은 동적 디스패치로 알 수 없는 도구가 실행됨
+- 오류가 오해를 부르는 성공 메시지로 변환됨
+- 토큰 예산 없이 컨텍스트가 계속 커짐
+- 사용자의 취소 요청이 무시됨
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Define the state and its owner.
-- [ ] Validate every model action.
-- [ ] Allowlist available tools.
-- [ ] Set step, time, token, and cost budgets.
-- [ ] Detect repeated actions.
-- [ ] Record a trace for each step.
-- [ ] Specify cancellation and human-escalation behavior.
-- [ ] Evaluate both final answers and trajectories.
+- [ ] 상태와 그 소유자를 정의한다.
+- [ ] 모든 모델 액션을 검증한다.
+- [ ] 사용 가능한 도구를 허용 목록으로 관리한다.
+- [ ] 단계, 시간, 토큰, 비용 예산을 설정한다.
+- [ ] 반복되는 액션을 감지한다.
+- [ ] 단계마다 트레이스를 기록한다.
+- [ ] 취소와 사람에게 에스컬레이션하는 동작을 명시한다.
+- [ ] 최종 답변과 궤적을 모두 평가한다.
 
-## Related resources
+## 관련 자료
 
-- [Simple agent loop example](../examples/simple-agent-loop.py)
-- [Beginner questions](../questions/beginner.md)
-- [Tool calling](tool-calling.md)
-- [Observability](observability.md)
+- [단순 에이전트 루프 예제](../examples/simple-agent-loop.py)
+- [초급 질문](../questions/beginner.md)
+- [도구 호출](tool-calling.md)
+- [관측 가능성](observability.md)
 
-For deeper learning and coding practice, see [Agent loops on AgenticPrep](https://www.agenticprep.io/curriculum/agent-loop).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 에이전트 루프](https://www.agenticprep.io/curriculum/agent-loop)를 참고하세요.

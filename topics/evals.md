@@ -1,64 +1,64 @@
-# Evals
+# 평가(Evals)
 
-Evals measure whether an AI system performs the intended task, follows constraints, and remains reliable as prompts, models, tools, and data change.
+평가는 AI 시스템이 의도한 작업을 수행하는지, 제약을 지키는지, 프롬프트·모델·도구·데이터가 바뀌어도 신뢰성을 유지하는지 측정합니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- How you build representative datasets
-- Deterministic metrics versus model-based judging
-- Final-answer versus trajectory evaluation
-- RAG retrieval and grounding metrics
-- Regression testing and release gates
-- Human review and online monitoring
+- 대표성 있는 데이터셋을 구축하는 방법
+- 결정론적 지표와 모델 기반 판정의 차이
+- 최종 답변 평가와 궤적 평가의 차이
+- RAG의 검색 지표와 근거성 지표
+- 회귀 테스트와 릴리스 게이트
+- 사람의 검토와 온라인 모니터링
 
-## Core concepts
+## 핵심 개념
 
-- **Golden dataset:** versioned inputs with expected outcomes or rubrics.
-- **Deterministic check:** exact, structural, or rule-based validation.
-- **LLM-as-judge:** flexible scoring that requires calibration and bias checks.
-- **Trace eval:** inspect tool choice, arguments, order, and safety behavior.
-- **Slice analysis:** measure difficult cohorts instead of only averages.
-- **Release gate:** block rollout when critical metrics regress.
+- **골든 데이터셋:** 기대 결과나 루브릭이 딸린, 버전 관리되는 입력입니다.
+- **결정론적 검사:** 완전 일치, 구조, 규칙에 기반한 검증입니다.
+- **LLM 심판(LLM-as-judge):** 보정과 편향 점검이 필요한 유연한 채점 방식입니다.
+- **트레이스 평가:** 도구 선택, 인자, 순서, 안전 관련 동작을 점검합니다.
+- **슬라이스 분석:** 평균만 보지 않고 어려운 집단을 따로 측정합니다.
+- **릴리스 게이트:** 핵심 지표가 퇴보하면 롤아웃을 차단합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### How do you evaluate an agentic workflow?
+### 에이전틱 워크플로를 어떻게 평가하나요?
 
-Measure task success and the trajectory used to reach it. Check tool selection, argument validity, policy compliance, step count, latency, cost, recovery behavior, and final-answer quality.
+작업 성공 여부와 거기에 도달한 궤적을 함께 측정합니다. 도구 선택, 인자의 유효성, 정책 준수, 단계 수, 지연 시간, 비용, 복구 동작, 최종 답변 품질을 확인합니다.
 
-### What are the risks of LLM-as-judge?
+### LLM 심판의 위험은 무엇인가요?
 
-Judges can prefer verbosity, share biases with the system model, be sensitive to prompt order, and drift when the judge model changes. Calibrate against human labels and combine judges with deterministic checks.
+심판은 장황한 답을 선호하거나, 시스템 모델과 편향을 공유하거나, 프롬프트 순서에 민감하거나, 심판 모델이 바뀔 때 기준이 흔들릴 수 있습니다. 사람의 레이블에 맞춰 보정하고 심판을 결정론적 검사와 결합합니다.
 
-### How do you build an eval dataset?
+### 평가 데이터셋을 어떻게 구축하나요?
 
-Start from real task distributions and known failures. Add normal cases, edge cases, adversarial inputs, permission boundaries, and abstention cases. Version the dataset and keep a held-out set for release decisions.
+실제 작업 분포와 알려진 실패에서 출발합니다. 일반 사례, 엣지 케이스, 적대적 입력, 권한 경계, 답변 보류 사례를 추가합니다. 데이터셋을 버전 관리하고 릴리스 결정용 홀드아웃 세트를 따로 둡니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Optimizing a single aggregate score
-- Test cases do not resemble production traffic
-- Evaluating only final text while unsafe tools execute
-- Judge prompts leak the expected answer
-- Teams tune directly against the release set
-- No baseline or confidence interval
-- Metrics are collected but do not gate decisions
+- 하나의 집계 점수만 최적화함
+- 테스트 사례가 프로덕션 트래픽과 닮지 않음
+- 안전하지 않은 도구가 실행되는데도 최종 텍스트만 평가함
+- 심판 프롬프트가 기대 답변을 노출함
+- 팀이 릴리스 세트에 직접 맞춰 튜닝함
+- 기준선이나 신뢰 구간이 없음
+- 지표를 수집하지만 의사결정의 기준으로 쓰지 않음
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Define success and unacceptable failure first.
-- [ ] Combine deterministic, model-based, and human checks.
-- [ ] Evaluate final output and trajectory.
-- [ ] Include adversarial and permission cases.
-- [ ] Track results by meaningful slices.
-- [ ] Version prompts, models, tools, data, and eval sets.
-- [ ] Set release thresholds before running candidates.
-- [ ] Feed production incidents back into regression tests.
+- [ ] 성공과 용납할 수 없는 실패를 먼저 정의한다.
+- [ ] 결정론적 검사, 모델 기반 검사, 사람의 검사를 결합한다.
+- [ ] 최종 출력과 궤적을 평가한다.
+- [ ] 적대적 사례와 권한 사례를 포함한다.
+- [ ] 의미 있는 슬라이스별로 결과를 추적한다.
+- [ ] 프롬프트, 모델, 도구, 데이터, 평가 세트를 버전 관리한다.
+- [ ] 후보를 실행하기 전에 릴리스 임계값을 정한다.
+- [ ] 프로덕션 인시던트를 회귀 테스트에 반영한다.
 
-## Related resources
+## 관련 자료
 
-- [RAG evaluation example](../examples/rag-eval-example.py)
-- [Observability](observability.md)
-- [Advanced questions](../questions/advanced.md)
+- [RAG 평가 예제](../examples/rag-eval-example.py)
+- [관측 가능성](observability.md)
+- [고급 질문](../questions/advanced.md)
 
-For deeper learning and coding practice, see [Evals on AgenticPrep](https://www.agenticprep.io/curriculum/evals).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 평가](https://www.agenticprep.io/curriculum/evals)를 참고하세요.

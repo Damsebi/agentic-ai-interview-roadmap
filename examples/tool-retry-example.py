@@ -1,4 +1,4 @@
-"""Bounded retry policy for tool calls, with deterministic demo output."""
+"""도구 호출을 위한 제한된 재시도 정책. 데모 출력은 결정론적이다."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ T = TypeVar("T")
 
 
 class TransientToolError(RuntimeError):
-    """A temporary failure such as a timeout or rate limit."""
+    """타임아웃이나 속도 제한 같은 일시적 실패."""
 
 
 class ValidationToolError(ValueError):
-    """A permanent failure caused by invalid input."""
+    """유효하지 않은 입력으로 인한 영구적 실패."""
 
 
 def call_with_retry(
@@ -25,10 +25,10 @@ def call_with_retry(
     jitter: Callable[[float], float] = lambda delay: delay,
     on_retry: Callable[[float, Exception], None] | None = None,
 ) -> T:
-    """Retry transient failures and immediately surface permanent failures.
+    """일시적 실패는 재시도하고 영구적 실패는 즉시 드러낸다.
 
-    Only retry idempotent operations, or mutations protected by an idempotency
-    key. This example reports delays through ``on_retry`` instead of sleeping.
+    멱등한 작업이나 멱등성 키로 보호되는 변경 작업만 재시도해야 한다.
+    이 예제는 실제로 대기하지 않고 ``on_retry``로 지연 시간을 보고한다.
     """
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")

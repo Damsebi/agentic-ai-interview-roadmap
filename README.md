@@ -1,313 +1,315 @@
-# Agentic AI Interview Roadmap
+# 에이전틱 AI 면접 로드맵
 
-**Website:** [AgenticPrep — hands-on agentic AI interview practice](https://www.agenticprep.io/)
+> 이 저장소는 [arpitkath/agentic-ai-interview-roadmap](https://github.com/arpitkath/agentic-ai-interview-roadmap)을 포크한 한국어 번역본입니다.
 
-A practical, framework-neutral roadmap for preparing for agentic AI engineering interviews.
+**웹사이트:** [AgenticPrep — 실습형 에이전틱 AI 면접 연습](https://www.agenticprep.io/)
 
-AI engineering interviews increasingly test more than model APIs and prompt writing. You may be asked to design an agent loop, define safe tool boundaries, debug weak retrieval, decide what belongs in memory, build an evaluation strategy, defend against prompt injection, or explain how you would investigate a failed production run.
+에이전틱 AI 엔지니어링 면접을 준비하기 위한, 특정 프레임워크에 얽매이지 않는 실용적인 로드맵입니다.
 
-This repository organizes those topics into a study path with:
+AI 엔지니어링 면접은 점점 모델 API와 프롬프트 작성 이상의 역량을 요구합니다. 에이전트 루프를 설계하고, 안전한 도구 경계를 정의하고, 부실한 검색을 디버깅하고, 무엇을 메모리에 둘지 결정하고, 평가 전략을 세우고, 프롬프트 인젝션을 방어하고, 실패한 프로덕션 실행을 어떻게 조사할지 설명하라는 질문을 받을 수 있습니다.
 
-- A staged [interview roadmap](roadmap.md)
-- Seven focused [topic guides](#topic-guides)
-- [30 answered interview questions](#interview-question-banks)
-- Three [dependency-free Python examples](#runnable-python-examples)
-- Checklists for [system design](#production-readiness-checklist) and interview answers
+이 저장소는 이러한 주제를 다음과 같은 학습 경로로 정리합니다.
 
-The goal is not to memorize one framework. It is to understand the engineering decisions that remain relevant across models, libraries, and agent platforms.
+- 단계별 [면접 로드맵](roadmap.md)
+- 핵심에 집중한 [주제별 가이드](#주제별-가이드) 7개
+- [답변이 포함된 면접 질문 30개](#면접-질문-은행)
+- [외부 의존성이 없는 Python 예제](#실행-가능한-python-예제) 3개
+- [시스템 설계](#프로덕션-준비도-체크리스트)와 면접 답변을 위한 체크리스트
 
-## Table of contents
+목표는 특정 프레임워크를 외우는 것이 아닙니다. 모델, 라이브러리, 에이전트 플랫폼이 달라져도 여전히 유효한 엔지니어링 의사결정을 이해하는 것입니다.
 
-- [What agentic AI interviews evaluate](#what-agentic-ai-interviews-evaluate)
-- [Who this repository is for](#who-this-repository-is-for)
-- [How to use this repository](#how-to-use-this-repository)
-- [Repository map](#repository-map)
-- [Topic guides](#topic-guides)
-- [Interview question banks](#interview-question-banks)
-- [Runnable Python examples](#runnable-python-examples)
-- [Four-week study plan](#four-week-study-plan)
-- [How to answer system-design questions](#how-to-answer-agentic-ai-system-design-questions)
-- [Production-readiness checklist](#production-readiness-checklist)
-- [Common interview mistakes](#common-interview-mistakes)
-- [FAQ](#faq)
-- [Hands-on practice](#hands-on-practice)
-- [Contributing](#contributing)
+## 목차
 
-## What agentic AI interviews evaluate
+- [에이전틱 AI 면접에서 평가하는 것](#에이전틱-ai-면접에서-평가하는-것)
+- [이 저장소의 대상 독자](#이-저장소의-대상-독자)
+- [이 저장소의 활용법](#이-저장소의-활용법)
+- [저장소 구조](#저장소-구조)
+- [주제별 가이드](#주제별-가이드)
+- [면접 질문 은행](#면접-질문-은행)
+- [실행 가능한 Python 예제](#실행-가능한-python-예제)
+- [4주 학습 계획](#4주-학습-계획)
+- [시스템 설계 질문에 답하는 방법](#에이전틱-ai-시스템-설계-질문에-답하는-방법)
+- [프로덕션 준비도 체크리스트](#프로덕션-준비도-체크리스트)
+- [흔한 면접 실수](#흔한-면접-실수)
+- [자주 묻는 질문](#자주-묻는-질문)
+- [실습](#실습)
+- [기여하기](#기여하기)
 
-An agentic system gives a model some ability to decide what happens next. That flexibility creates engineering problems that do not appear in a single prompt-and-response call.
+## 에이전틱 AI 면접에서 평가하는 것
 
-Interviewers often want to know whether you can reason about:
+에이전틱 시스템은 다음에 무엇을 할지 결정하는 능력을 모델에 어느 정도 부여합니다. 이러한 유연성은 단일 프롬프트-응답 호출에서는 나타나지 않는 엔지니어링 문제를 만듭니다.
 
-1. **Control flow:** Who owns the loop? How does the system stop? What happens when the model returns an invalid action?
-2. **External actions:** How are tools described, validated, authorized, retried, and audited?
-3. **State:** What information stays in the current context, what becomes durable memory, and what must expire?
-4. **Retrieval:** How does the system find relevant evidence, reject weak evidence, and keep citations grounded?
-5. **Measurement:** How do you evaluate outputs, trajectories, safety behavior, latency, and cost?
-6. **Safety:** Which controls belong in deterministic runtime code instead of prompts?
-7. **Operations:** How do you trace, replay, debug, and improve a failed run?
+면접관은 대개 다음 사항을 논리적으로 다룰 수 있는지 알고 싶어 합니다.
 
-A strong answer does not assume the model behaves perfectly. It makes boundaries, validation, failure handling, and measurement explicit.
+1. **제어 흐름:** 루프는 누가 소유하는가? 시스템은 어떻게 멈추는가? 모델이 유효하지 않은 액션을 반환하면 어떻게 되는가?
+2. **외부 액션:** 도구를 어떻게 설명하고, 검증하고, 인가하고, 재시도하고, 감사하는가?
+3. **상태:** 어떤 정보를 현재 컨텍스트에 두고, 무엇을 영구 메모리로 만들며, 무엇을 만료시켜야 하는가?
+4. **검색:** 시스템은 어떻게 관련 근거를 찾고, 약한 근거를 걸러 내고, 인용이 근거에 기반하도록 유지하는가?
+5. **측정:** 출력, 궤적(trajectory), 안전 관련 동작, 지연 시간, 비용을 어떻게 평가하는가?
+6. **안전:** 어떤 통제를 프롬프트가 아니라 결정론적 런타임 코드에 두어야 하는가?
+7. **운영:** 실패한 실행을 어떻게 추적하고, 재현하고, 디버깅하고, 개선하는가?
 
-## Who this repository is for
+좋은 답변은 모델이 완벽하게 동작한다고 가정하지 않습니다. 경계, 검증, 실패 처리, 측정을 명시적으로 드러냅니다.
 
-This resource is useful if you are:
+## 이 저장소의 대상 독자
 
-- Preparing for AI engineer, LLM engineer, applied AI, or agentic AI interviews
-- Moving from backend, infrastructure, platform, data, or full-stack engineering into AI
-- Building systems that combine models with APIs, databases, search, files, or code execution
-- Comfortable with basic LLM concepts but unsure what production interview questions look like
-- Looking for a structured alternative to collecting disconnected articles and framework tutorials
+다음에 해당한다면 이 자료가 도움이 됩니다.
 
-You do not need prior experience with LangChain, LlamaIndex, CrewAI, or another agent framework. The material focuses on the underlying system behavior.
+- AI 엔지니어, LLM 엔지니어, 응용 AI 또는 에이전틱 AI 면접을 준비하는 분
+- 백엔드, 인프라, 플랫폼, 데이터, 풀스택 엔지니어링에서 AI로 전환하려는 분
+- 모델을 API, 데이터베이스, 검색, 파일, 코드 실행과 결합한 시스템을 만드는 분
+- 기본적인 LLM 개념은 익숙하지만 프로덕션 관련 면접 질문이 어떤 모습인지 잘 모르는 분
+- 서로 연결되지 않은 글과 프레임워크 튜토리얼을 모으는 대신 체계적인 자료를 찾는 분
 
-## How to use this repository
+LangChain, LlamaIndex, CrewAI 등의 에이전트 프레임워크를 써 본 경험은 필요하지 않습니다. 이 자료는 그 아래에 있는 시스템의 동작에 초점을 맞춥니다.
 
-Choose the path that matches your current preparation.
+## 이 저장소의 활용법
 
-### If you are new to agentic systems
+현재 준비 상태에 맞는 경로를 선택하세요.
 
-1. Read the [roadmap](roadmap.md).
-2. Start with [agent loops](topics/agent-loops.md) and [tool calling](topics/tool-calling.md).
-3. Run [`simple-agent-loop.py`](examples/simple-agent-loop.py).
-4. Answer the [beginner questions](questions/beginner.md) without notes.
-5. Move to memory, RAG, evals, guardrails, and observability.
+### 에이전틱 시스템이 처음이라면
 
-### If you already build LLM applications
+1. [로드맵](roadmap.md)을 읽습니다.
+2. [에이전트 루프](topics/agent-loops.md)와 [도구 호출](topics/tool-calling.md)부터 시작합니다.
+3. [`simple-agent-loop.py`](examples/simple-agent-loop.py)를 실행합니다.
+4. 노트 없이 [초급 질문](questions/beginner.md)에 답해 봅니다.
+5. 메모리, RAG, 평가, 가드레일, 관측 가능성으로 넘어갑니다.
 
-1. Review the [production-readiness checklist](#production-readiness-checklist).
-2. Use the [intermediate](questions/intermediate.md) and [advanced](questions/advanced.md) question banks as a diagnostic.
-3. Study the topic guides for areas where your answers are vague.
-4. Practice one complete system-design problem from requirements through rollout.
+### 이미 LLM 애플리케이션을 만들고 있다면
 
-### If your interview is soon
+1. [프로덕션 준비도 체크리스트](#프로덕션-준비도-체크리스트)를 검토합니다.
+2. [중급](questions/intermediate.md)과 [고급](questions/advanced.md) 질문 은행을 자기 진단용으로 활용합니다.
+3. 답변이 모호한 영역의 주제별 가이드를 공부합니다.
+4. 요구사항부터 롤아웃까지 시스템 설계 문제 하나를 끝까지 연습합니다.
 
-Focus on these high-signal areas:
+### 면접이 얼마 남지 않았다면
 
-- Agent termination and failure recovery
-- Tool validation, permissions, retries, and idempotency
-- RAG retrieval metrics and hallucination failure modes
-- Final-answer versus trajectory evaluation
-- Prompt injection and human approval boundaries
-- Tracing, cost, latency, and incident debugging
+변별력이 높은 다음 영역에 집중하세요.
 
-Do not try to memorize every framework API. Practice explaining tradeoffs with a simple architecture first.
+- 에이전트 종료와 실패 복구
+- 도구 검증, 권한, 재시도, 멱등성
+- RAG 검색 지표와 환각이 발생하는 실패 양상
+- 최종 답변 평가와 궤적 평가의 차이
+- 프롬프트 인젝션과 사람 승인 경계
+- 추적, 비용, 지연 시간, 인시던트 디버깅
 
-## Repository map
+모든 프레임워크의 API를 외우려 하지 마세요. 먼저 단순한 아키텍처를 두고 트레이드오프를 설명하는 연습을 하세요.
+
+## 저장소 구조
 
 ```text
 agentic-ai-interview-roadmap/
-├── README.md                         # Overview and practical study guide
-├── roadmap.md                        # Four learning levels and study sequence
+├── README.md                         # 개요와 실전 학습 가이드
+├── roadmap.md                        # 4단계 학습 레벨과 학습 순서
 ├── topics/
-│   ├── agent-loops.md                # Control flow, state, and termination
-│   ├── tool-calling.md               # Schemas, validation, retries, permissions
-│   ├── memory.md                     # Context, durable memory, TTL, pollution
-│   ├── rag.md                        # Retrieval, reranking, grounding, citations
-│   ├── evals.md                      # Datasets, metrics, judges, regression tests
-│   ├── guardrails.md                 # Least privilege, injection, approvals
-│   └── observability.md              # Logs, traces, replay, cost, latency
+│   ├── agent-loops.md                # 제어 흐름, 상태, 종료
+│   ├── tool-calling.md               # 스키마, 검증, 재시도, 권한
+│   ├── memory.md                     # 컨텍스트, 영구 메모리, TTL, 오염
+│   ├── rag.md                        # 검색, 리랭킹, 근거 기반 생성, 인용
+│   ├── evals.md                      # 데이터셋, 지표, 심판 모델, 회귀 테스트
+│   ├── guardrails.md                 # 최소 권한, 인젝션, 승인
+│   └── observability.md              # 로그, 트레이스, 재현, 비용, 지연 시간
 ├── questions/
-│   ├── beginner.md                   # Definitions and basic control flow
-│   ├── intermediate.md               # Implementation and failure handling
-│   └── advanced.md                   # Production architecture and tradeoffs
+│   ├── beginner.md                   # 정의와 기본 제어 흐름
+│   ├── intermediate.md               # 구현과 실패 처리
+│   └── advanced.md                   # 프로덕션 아키텍처와 트레이드오프
 └── examples/
-    ├── simple-agent-loop.py          # Bounded loop and tool dispatch
-    ├── tool-retry-example.py         # Error classification and backoff
-    ├── rag-eval-example.py           # Retrieval and grounding evaluation
-    └── test_examples.py              # Behavior tests for all examples
+    ├── simple-agent-loop.py          # 제한된 루프와 도구 디스패치
+    ├── tool-retry-example.py         # 오류 분류와 백오프
+    ├── rag-eval-example.py           # 검색과 근거 평가
+    └── test_examples.py              # 모든 예제의 동작 테스트
 ```
 
-## Topic guides
+## 주제별 가이드
 
-### 1. Agent loops
+### 1. 에이전트 루프
 
-An agent loop repeatedly asks a model what to do next, executes an allowed action in the application runtime, appends the observation, and continues until a stop condition is reached.
+에이전트 루프는 다음에 무엇을 할지 모델에 반복해서 묻고, 허용된 액션을 애플리케이션 런타임에서 실행하고, 관찰 결과를 추가한 뒤, 중지 조건에 도달할 때까지 계속합니다.
 
-Study:
+학습할 내용:
 
-- ReAct and other reason-act-observe patterns
-- Explicit state and scratchpads
-- Final-answer, step, time, token, and cost limits
-- Repeated-action detection
-- Invalid action recovery
-- Cancellation and human fallback
-- Deterministic workflow versus open-ended agent tradeoffs
+- ReAct를 비롯한 추론-행동-관찰 패턴
+- 명시적 상태와 스크래치패드
+- 최종 답변, 단계, 시간, 토큰, 비용 한도
+- 반복 액션 감지
+- 유효하지 않은 액션에서의 복구
+- 취소와 사람에게 넘기는 폴백
+- 결정론적 워크플로와 개방형 에이전트의 트레이드오프
 
-Representative interview questions:
+대표 면접 질문:
 
-- How do you prevent an agent from running forever?
-- What should happen when the model requests an unknown tool?
-- When is a deterministic state machine better than an agent loop?
-- How would you debug an agent that repeatedly takes the same action?
+- 에이전트가 무한히 실행되는 것을 어떻게 막나요?
+- 모델이 알 수 없는 도구를 요청하면 어떻게 해야 하나요?
+- 결정론적 상태 머신이 에이전트 루프보다 나은 경우는 언제인가요?
+- 같은 액션을 반복하는 에이전트를 어떻게 디버깅하겠습니까?
 
-Read the [agent loops guide](topics/agent-loops.md).
+[에이전트 루프 가이드](topics/agent-loops.md)를 읽어 보세요.
 
-### 2. Tool calling
+### 2. 도구 호출
 
-A tool call is a structured request. The model proposes it, but the runtime remains responsible for validation, authorization, execution, and error handling.
+도구 호출은 구조화된 요청입니다. 모델이 이를 제안하지만 검증, 인가, 실행, 오류 처리의 책임은 여전히 런타임에 있습니다.
 
-Study:
+학습할 내용:
 
-- Tool names, descriptions, and schemas
-- Argument and business-rule validation
-- Allowlisted dispatch
-- Timeout and retry policy
-- Retryable versus permanent failures
-- Idempotency for side effects
-- Permission checks and approval gates
-- Normalized tool results
+- 도구 이름, 설명, 스키마
+- 인자 검증과 비즈니스 규칙 검증
+- 허용 목록 기반 디스패치
+- 타임아웃과 재시도 정책
+- 재시도 가능한 실패와 영구적 실패
+- 부수 효과에 대한 멱등성
+- 권한 확인과 승인 게이트
+- 정규화된 도구 결과
 
-Representative interview questions:
+대표 면접 질문:
 
-- What makes a tool schema easy for a model to use correctly?
-- When should a failed tool call be retried?
-- How do you prevent duplicate payments or messages during retries?
-- How would you safely expose a `send_email` tool?
+- 모델이 올바르게 사용하기 쉬운 도구 스키마의 조건은 무엇인가요?
+- 실패한 도구 호출은 언제 재시도해야 하나요?
+- 재시도 중 중복 결제나 중복 메시지를 어떻게 방지하나요?
+- `send_email` 도구를 어떻게 안전하게 제공하겠습니까?
 
-Read the [tool calling guide](topics/tool-calling.md).
+[도구 호출 가이드](topics/tool-calling.md)를 읽어 보세요.
 
-### 3. Memory and context
+### 3. 메모리와 컨텍스트
 
-The context window is only the input to one model call. A memory system decides what to retain, retrieve, summarize, update, and delete across calls or sessions.
+컨텍스트 윈도는 모델 호출 한 번의 입력일 뿐입니다. 메모리 시스템은 여러 호출이나 세션에 걸쳐 무엇을 보존하고, 검색하고, 요약하고, 갱신하고, 삭제할지 결정합니다.
 
-Study:
+학습할 내용:
 
-- Working memory versus long-term memory
-- Context-window budgeting
-- Sliding windows and summarization
-- Semantic memory retrieval
-- Memory write policies
-- Provenance, timestamps, confidence, and scope
-- TTL, invalidation, corrections, and deletion
-- Memory pollution and cross-user leakage
+- 작업 메모리와 장기 메모리
+- 컨텍스트 윈도 예산 관리
+- 슬라이딩 윈도와 요약
+- 의미 기반 메모리 검색
+- 메모리 쓰기 정책
+- 출처, 타임스탬프, 신뢰도, 범위
+- TTL, 무효화, 정정, 삭제
+- 메모리 오염과 사용자 간 정보 유출
 
-Representative interview questions:
+대표 면접 질문:
 
-- What is the difference between context and memory?
-- Which facts should be stored as durable memory?
-- How do you resolve contradictory memories?
-- How do you prevent temporary observations from becoming permanent facts?
+- 컨텍스트와 메모리의 차이는 무엇인가요?
+- 어떤 사실을 영구 메모리로 저장해야 하나요?
+- 서로 모순되는 메모리를 어떻게 해결하나요?
+- 일시적인 관찰이 영구적인 사실로 굳어지는 것을 어떻게 막나요?
 
-Read the [memory guide](topics/memory.md).
+[메모리 가이드](topics/memory.md)를 읽어 보세요.
 
-### 4. Retrieval-augmented generation
+### 4. 검색 증강 생성(RAG)
 
-RAG retrieves external evidence and places it into model context before generation. It can improve freshness and attribution, but it does not guarantee a correct or grounded answer.
+RAG는 생성 전에 외부 근거를 검색해 모델 컨텍스트에 넣습니다. 최신성과 출처 표시를 개선할 수 있지만, 정확하거나 근거에 기반한 답변을 보장하지는 않습니다.
 
-Study:
+학습할 내용:
 
-- Chunking and metadata
-- Keyword, vector, and hybrid retrieval
-- Query rewriting
-- Candidate retrieval versus reranking
-- Relevance thresholds and abstention
-- Grounded generation and citation validation
-- Document permissions and freshness
-- Retrieval evaluation
+- 청킹과 메타데이터
+- 키워드, 벡터, 하이브리드 검색
+- 쿼리 재작성
+- 후보 검색과 리랭킹의 차이
+- 관련성 임계값과 답변 보류
+- 근거 기반 생성과 인용 검증
+- 문서 권한과 최신성
+- 검색 평가
 
-Representative interview questions:
+대표 면접 질문:
 
-- Why can RAG still hallucinate?
-- How do you debug irrelevant retrieved chunks?
-- When should you add a reranker?
-- What metrics would you use to compare two retrieval pipelines?
+- RAG를 써도 환각이 발생할 수 있는 이유는 무엇인가요?
+- 관련 없는 청크가 검색될 때 어떻게 디버깅하나요?
+- 리랭커는 언제 추가해야 하나요?
+- 두 검색 파이프라인을 비교할 때 어떤 지표를 사용하겠습니까?
 
-Read the [RAG guide](topics/rag.md).
+[RAG 가이드](topics/rag.md)를 읽어 보세요.
 
-### 5. Evals
+### 5. 평가(Evals)
 
-Evals measure whether the system completes the intended task, follows constraints, and remains reliable when models, prompts, tools, or data change.
+평가는 시스템이 의도한 작업을 완수하는지, 제약을 지키는지, 모델·프롬프트·도구·데이터가 바뀌어도 신뢰성을 유지하는지 측정합니다.
 
-Study:
+학습할 내용:
 
-- Golden datasets and held-out cases
-- Deterministic checks
-- Rubric scoring
-- LLM-as-judge and calibration
-- Final-answer and trajectory evaluation
-- Safety and adversarial cases
-- Slice analysis
-- Regression suites and release gates
+- 골든 데이터셋과 홀드아웃 사례
+- 결정론적 검사
+- 루브릭 채점
+- LLM 심판(LLM-as-judge)과 보정
+- 최종 답변 평가와 궤적 평가
+- 안전성 사례와 적대적 사례
+- 슬라이스 분석
+- 회귀 테스트 모음과 릴리스 게이트
 
-Representative interview questions:
+대표 면접 질문:
 
-- How would you evaluate an agentic workflow?
-- When is exact match useful, and when is it misleading?
-- What are the risks of using the same model as agent and judge?
-- How do production incidents become regression tests?
+- 에이전틱 워크플로를 어떻게 평가하겠습니까?
+- 완전 일치 평가는 언제 유용하고 언제 오해를 부르나요?
+- 같은 모델을 에이전트와 심판으로 함께 쓰면 어떤 위험이 있나요?
+- 프로덕션 인시던트는 어떻게 회귀 테스트가 되나요?
 
-Read the [evals guide](topics/evals.md).
+[평가 가이드](topics/evals.md)를 읽어 보세요.
 
-### 6. Guardrails
+### 6. 가드레일
 
-Guardrails are deterministic controls around model inputs, outputs, data, and actions. Important authorization and safety decisions must not depend on the model voluntarily following a prompt.
+가드레일은 모델의 입력, 출력, 데이터, 액션을 둘러싼 결정론적 통제입니다. 중요한 인가 및 안전 결정이 모델이 자발적으로 프롬프트를 따르는지에 좌우되어서는 안 됩니다.
 
-Study:
+학습할 내용:
 
-- Least-privilege access
-- User and tenant authorization
-- Tool risk classification
-- Human approval for consequential actions
-- Prompt injection through retrieved content
-- Sensitive-data handling
-- Safe defaults and fail-closed behavior
-- Audit trails and safety evals
+- 최소 권한 접근
+- 사용자 및 테넌트 인가
+- 도구 위험도 분류
+- 중대한 액션에 대한 사람의 승인
+- 검색된 콘텐츠를 통한 프롬프트 인젝션
+- 민감 데이터 처리
+- 안전한 기본값과 차단 우선(fail-closed) 동작
+- 감사 추적과 안전성 평가
 
-Representative interview questions:
+대표 면접 질문:
 
-- How do you stop an agent from sending an email without approval?
-- How do you handle prompt injection inside retrieved documents?
-- Which controls belong in prompts, and which belong in runtime code?
-- How should an approval be bound to the exact action being executed?
+- 에이전트가 승인 없이 이메일을 보내는 것을 어떻게 막나요?
+- 검색된 문서 안의 프롬프트 인젝션을 어떻게 처리하나요?
+- 어떤 통제를 프롬프트에 두고, 어떤 통제를 런타임 코드에 두어야 하나요?
+- 승인을 실제로 실행되는 액션과 정확히 결부하려면 어떻게 해야 하나요?
 
-Read the [guardrails guide](topics/guardrails.md).
+[가드레일 가이드](topics/guardrails.md)를 읽어 보세요.
 
-### 7. Observability
+### 7. 관측 가능성
 
-Observability creates an explainable record of each run across model calls, retrieval, tools, policies, retries, and final output.
+관측 가능성은 모델 호출, 검색, 도구, 정책, 재시도, 최종 출력에 걸친 각 실행을 설명할 수 있는 기록으로 남깁니다.
 
-Study:
+학습할 내용:
 
-- Run IDs and step IDs
-- Structured model and tool events
-- Prompt, model, tool, and index versioning
-- Token, cost, latency, and reliability metrics
-- Privacy-aware logging and redaction
-- Trace replay
-- Alerts for loops, failures, and policy events
-- Incident-to-eval feedback loops
+- 실행 ID와 단계 ID
+- 구조화된 모델 및 도구 이벤트
+- 프롬프트, 모델, 도구, 인덱스 버전 관리
+- 토큰, 비용, 지연 시간, 신뢰성 지표
+- 프라이버시를 고려한 로깅과 마스킹
+- 트레이스 재현
+- 루프, 실패, 정책 이벤트 알림
+- 인시던트를 평가에 반영하는 피드백 루프
 
-Representative interview questions:
+대표 면접 질문:
 
-- What should you record for every tool call?
-- How would you debug a wrong action taken by an agent?
-- Which metrics belong on an agent operations dashboard?
-- How can you replay a production failure safely?
+- 모든 도구 호출에서 무엇을 기록해야 하나요?
+- 에이전트가 수행한 잘못된 액션을 어떻게 디버깅하겠습니까?
+- 에이전트 운영 대시보드에는 어떤 지표가 있어야 하나요?
+- 프로덕션 실패를 어떻게 안전하게 재현할 수 있나요?
 
-Read the [observability guide](topics/observability.md).
+[관측 가능성 가이드](topics/observability.md)를 읽어 보세요.
 
-## Interview question banks
+## 면접 질문 은행
 
-The repository contains 30 answered questions across three levels.
+이 저장소에는 세 가지 레벨에 걸쳐 답변이 포함된 질문 30개가 있습니다.
 
-| Level | Focus | Use it when |
+| 레벨 | 초점 | 활용 시점 |
 |---|---|---|
-| [Beginner](questions/beginner.md) | Definitions, boundaries, and basic control flow | You are building foundational vocabulary |
-| [Intermediate](questions/intermediate.md) | Validation, retries, memory, retrieval, safety, and tracing | You need to explain implementation decisions |
-| [Advanced](questions/advanced.md) | Architecture, rollout, incident response, and cross-system tradeoffs | You are preparing for senior or system-design interviews |
+| [초급](questions/beginner.md) | 정의, 경계, 기본 제어 흐름 | 기초 용어를 익히는 단계일 때 |
+| [중급](questions/intermediate.md) | 검증, 재시도, 메모리, 검색, 안전, 추적 | 구현 결정을 설명해야 할 때 |
+| [고급](questions/advanced.md) | 아키텍처, 롤아웃, 인시던트 대응, 시스템 간 트레이드오프 | 시니어 또는 시스템 설계 면접을 준비할 때 |
 
-Each question contains:
+각 질문은 다음으로 구성됩니다.
 
-- A direct answer
-- The underlying signal the interviewer is testing
-- A follow-up question when a second layer of reasoning is useful
+- 직접적인 답변
+- 면접관이 실제로 확인하려는 역량
+- 한 단계 더 깊은 추론이 유용할 때의 후속 질문
 
-For practice, answer aloud before reading the provided response. Then improve your answer by adding one failure mode, one tradeoff, and one measurable success criterion.
+연습할 때는 제공된 답변을 읽기 전에 먼저 소리 내어 답해 보세요. 그런 다음 실패 양상 하나, 트레이드오프 하나, 측정 가능한 성공 기준 하나를 더해 답변을 개선하세요.
 
-## Runnable Python examples
+## 실행 가능한 Python 예제
 
-The examples require Python 3.10 or newer and use only the standard library.
+예제는 Python 3.10 이상이 필요하며 표준 라이브러리만 사용합니다.
 
 ```bash
 python3 examples/simple-agent-loop.py
@@ -316,356 +318,356 @@ python3 examples/rag-eval-example.py
 python3 -m unittest discover -s examples -p 'test_*.py' -v
 ```
 
-### Simple agent loop
+### 단순 에이전트 루프
 
-[`simple-agent-loop.py`](examples/simple-agent-loop.py) demonstrates:
+[`simple-agent-loop.py`](examples/simple-agent-loop.py)는 다음을 보여 줍니다.
 
-- Explicit agent state
-- Deterministic tool selection as a stand-in for a model
-- Allowlisted tool dispatch
-- Observation recording
-- Final-answer termination
-- Maximum-step termination
-- Unknown-tool handling
+- 명시적인 에이전트 상태
+- 모델을 대신하는 결정론적 도구 선택
+- 허용 목록 기반 도구 디스패치
+- 관찰 결과 기록
+- 최종 답변에 의한 종료
+- 최대 단계 수에 의한 종료
+- 알 수 없는 도구 처리
 
-The important lesson is the control flow. A production system would replace the deterministic decision function with a model call while keeping runtime enforcement outside the model.
+여기서 중요한 교훈은 제어 흐름입니다. 프로덕션 시스템이라면 결정론적 결정 함수를 모델 호출로 바꾸되, 런타임의 강제 통제는 모델 바깥에 유지합니다.
 
-### Tool retry policy
+### 도구 재시도 정책
 
-[`tool-retry-example.py`](examples/tool-retry-example.py) demonstrates:
+[`tool-retry-example.py`](examples/tool-retry-example.py)는 다음을 보여 줍니다.
 
-- Transient versus permanent error classes
-- Bounded attempts
-- Exponential backoff
-- Deterministic jitter injection
-- Immediate failure for invalid input
-- A callback for retry reporting
+- 일시적 오류와 영구적 오류 클래스
+- 제한된 시도 횟수
+- 지수 백오프
+- 결정론적 지터 주입
+- 유효하지 않은 입력에 대한 즉시 실패
+- 재시도 보고용 콜백
 
-The example intentionally does not sleep. This keeps tests fast and separates retry policy from scheduling.
+이 예제는 의도적으로 실제 대기(sleep)를 하지 않습니다. 덕분에 테스트가 빠르고, 재시도 정책과 스케줄링이 분리됩니다.
 
-### RAG evaluation
+### RAG 평가
 
-[`rag-eval-example.py`](examples/rag-eval-example.py) demonstrates:
+[`rag-eval-example.py`](examples/rag-eval-example.py)는 다음을 보여 줍니다.
 
-- A small in-memory document collection
-- Dependency-free lexical retrieval
+- 작은 인메모리 문서 컬렉션
+- 외부 의존성이 없는 어휘 기반 검색
 - Recall at K
-- Source-level grounding checks
-- A compact evaluation dataset
-- Aggregate metric reporting
+- 출처 수준의 근거 확인
+- 간결한 평가 데이터셋
+- 집계 지표 보고
 
-Lexical overlap is not presented as production retrieval. It makes the evaluation structure visible without requiring an embedding service or vector database.
+어휘 중첩을 프로덕션용 검색 방식으로 제시하는 것은 아닙니다. 임베딩 서비스나 벡터 데이터베이스 없이도 평가 구조를 볼 수 있게 하려는 것입니다.
 
-## Four-week study plan
+## 4주 학습 계획
 
-### Week 1: Agent loops and tools
+### 1주 차: 에이전트 루프와 도구
 
-Learn:
+학습:
 
-- Model-runtime boundaries
-- ReAct control flow
-- Stop conditions
-- Tool schemas and validation
-- Retry and idempotency policy
+- 모델과 런타임의 경계
+- ReAct 제어 흐름
+- 중지 조건
+- 도구 스키마와 검증
+- 재시도와 멱등성 정책
 
-Build:
+구현:
 
-- A loop with two read-only tools
-- A maximum-step limit
-- Structured errors for invalid actions
-- A trace of every step
+- 읽기 전용 도구 두 개를 갖춘 루프
+- 최대 단계 수 제한
+- 유효하지 않은 액션에 대한 구조화된 오류
+- 모든 단계의 트레이스
 
-Interview outcome:
+면접 목표:
 
-You should be able to draw the loop and explain who validates and executes each action.
+루프를 그리고, 각 액션을 누가 검증하고 실행하는지 설명할 수 있어야 합니다.
 
-### Week 2: Memory and RAG
+### 2주 차: 메모리와 RAG
 
-Learn:
+학습:
 
-- Context budgeting
-- Memory write and retrieval policy
-- Chunking and metadata
-- Keyword, vector, and hybrid retrieval
-- Reranking and abstention
+- 컨텍스트 예산 관리
+- 메모리 쓰기 및 검색 정책
+- 청킹과 메타데이터
+- 키워드, 벡터, 하이브리드 검색
+- 리랭킹과 답변 보류
 
-Build:
+구현:
 
-- A small document retrieval pipeline
-- A labeled query set
-- Recall-at-K measurement
-- A memory policy with provenance and expiry
+- 작은 문서 검색 파이프라인
+- 레이블이 달린 쿼리 집합
+- Recall-at-K 측정
+- 출처와 만료를 포함한 메모리 정책
 
-Interview outcome:
+면접 목표:
 
-You should be able to diagnose whether a bad answer came from retrieval, context construction, or generation.
+잘못된 답변의 원인이 검색, 컨텍스트 구성, 생성 중 어디에 있는지 진단할 수 있어야 합니다.
 
-### Week 3: Evals, guardrails, and observability
+### 3주 차: 평가, 가드레일, 관측 가능성
 
-Learn:
+학습:
 
-- Final-answer and trajectory evals
-- Deterministic checks and model judges
-- Prompt injection defenses
-- Approval boundaries
-- Structured traces and operational metrics
+- 최종 답변 평가와 궤적 평가
+- 결정론적 검사와 심판 모델
+- 프롬프트 인젝션 방어
+- 승인 경계
+- 구조화된 트레이스와 운영 지표
 
-Build:
+구현:
 
-- A regression suite with normal, edge, and adversarial cases
-- A human-approval flow for one risky action
-- A trace that records model, tool, policy, cost, and timing data
+- 일반, 엣지, 적대적 사례를 포함한 회귀 테스트 모음
+- 위험한 액션 하나에 대한 사람 승인 흐름
+- 모델, 도구, 정책, 비용, 시간 데이터를 기록하는 트레이스
 
-Interview outcome:
+면접 목표:
 
-You should be able to define how the system is measured, constrained, and debugged.
+시스템을 어떻게 측정하고, 제약하고, 디버깅하는지 정의할 수 있어야 합니다.
 
-### Week 4: System design and mock interviews
+### 4주 차: 시스템 설계와 모의 면접
 
-Design two complete systems, such as:
+다음과 같은 완전한 시스템 두 개를 설계합니다.
 
-- A customer-support resolution agent
-- A research assistant with citations
-- A coding agent with repository tools
-- A financial assistant that drafts but cannot execute transactions
+- 고객 지원 문제 해결 에이전트
+- 인용을 제공하는 리서치 어시스턴트
+- 저장소 도구를 갖춘 코딩 에이전트
+- 거래 초안은 작성하지만 실행은 할 수 없는 금융 어시스턴트
 
-For each system, cover:
+각 시스템에서 다음을 다룹니다.
 
-- User goal and success criteria
-- Components and trust boundaries
-- State and memory lifecycle
-- Tools and permissions
-- Failure handling
-- Evals and release gates
-- Observability
-- Cost and latency
-- Rollout and rollback
+- 사용자 목표와 성공 기준
+- 구성 요소와 신뢰 경계
+- 상태와 메모리의 생명주기
+- 도구와 권한
+- 실패 처리
+- 평가와 릴리스 게이트
+- 관측 가능성
+- 비용과 지연 시간
+- 롤아웃과 롤백
 
-Interview outcome:
+면접 목표:
 
-You should be able to start with a simple baseline, identify its weaknesses, and add complexity only when a requirement justifies it.
+단순한 기준 설계에서 출발해 약점을 찾고, 요구사항이 정당화할 때만 복잡성을 더할 수 있어야 합니다.
 
-For a more detailed progression, follow the full [roadmap](roadmap.md).
+더 자세한 진행 과정은 전체 [로드맵](roadmap.md)을 참고하세요.
 
-## How to answer agentic AI system-design questions
+## 에이전틱 AI 시스템 설계 질문에 답하는 방법
 
-Use this sequence to keep your answer structured.
+다음 순서를 따르면 답변을 체계적으로 구성할 수 있습니다.
 
-### 1. Clarify the task
+### 1. 과제를 명확히 하기
 
-Define:
+다음을 정의합니다.
 
-- Who the user is
-- What outcome they need
-- What data and tools are available
-- Which actions are consequential
-- What correctness, latency, and cost mean for this workflow
+- 사용자가 누구인지
+- 어떤 결과가 필요한지
+- 어떤 데이터와 도구를 사용할 수 있는지
+- 어떤 액션이 중대한 영향을 미치는지
+- 이 워크플로에서 정확성, 지연 시간, 비용이 무엇을 의미하는지
 
-### 2. Start with the simplest architecture
+### 2. 가장 단순한 아키텍처에서 시작하기
 
-Do not begin with multiple agents, long-term memory, and a complex vector stack. Start with a deterministic workflow or one bounded agent and explain why additional autonomy is needed.
+멀티 에이전트, 장기 메모리, 복잡한 벡터 스택부터 시작하지 마세요. 결정론적 워크플로나 제한된 단일 에이전트에서 출발하고, 추가적인 자율성이 왜 필요한지 설명하세요.
 
-### 3. Draw the trust boundaries
+### 3. 신뢰 경계 그리기
 
-Separate:
+다음을 분리합니다.
 
-- User input
-- Trusted system instructions
-- Untrusted retrieved content
-- Model decisions
-- Runtime validation
-- Tool execution
-- Durable storage
-- Human approval
+- 사용자 입력
+- 신뢰할 수 있는 시스템 지시
+- 신뢰할 수 없는 검색 콘텐츠
+- 모델의 결정
+- 런타임 검증
+- 도구 실행
+- 영구 저장소
+- 사람의 승인
 
-### 4. Explain the control loop
+### 4. 제어 루프 설명하기
 
-Describe:
+다음을 설명합니다.
 
-- State passed to the model
-- Available actions
-- Action validation
-- Tool observations
-- Stop conditions
-- Retry and fallback behavior
+- 모델에 전달되는 상태
+- 사용 가능한 액션
+- 액션 검증
+- 도구 관찰 결과
+- 중지 조건
+- 재시도와 폴백 동작
 
-### 5. Cover failure modes
+### 5. 실패 양상 다루기
 
-Discuss concrete failures:
+구체적인 실패를 논의합니다.
 
-- Invalid or hallucinated tools
-- Repeated actions
-- Partial or stale retrieval
-- Prompt injection
-- Tool timeout
-- Duplicate side effects
-- Permission denial
-- Context overflow
-- Unsupported final claims
+- 유효하지 않거나 환각으로 만들어진 도구
+- 반복되는 액션
+- 불완전하거나 오래된 검색 결과
+- 프롬프트 인젝션
+- 도구 타임아웃
+- 중복된 부수 효과
+- 권한 거부
+- 컨텍스트 초과
+- 근거 없는 최종 주장
 
-### 6. Define evaluation
+### 6. 평가 정의하기
 
-Include:
+다음을 포함합니다.
 
-- Offline dataset
-- Task-success metrics
-- Tool and trajectory checks
-- Safety cases
-- Latency and cost budgets
-- Human review
-- Release criteria
+- 오프라인 데이터셋
+- 작업 성공 지표
+- 도구 및 궤적 검사
+- 안전성 사례
+- 지연 시간과 비용 예산
+- 사람의 검토
+- 릴리스 기준
 
-### 7. Explain operations and rollout
+### 7. 운영과 롤아웃 설명하기
 
-Specify:
+다음을 구체적으로 제시합니다.
 
-- Trace fields
-- Dashboards and alerts
-- Replay strategy
-- Shadow testing or canaries
-- Versioning
-- Rollback
-- How incidents become new eval cases
+- 트레이스 필드
+- 대시보드와 알림
+- 재현 전략
+- 섀도 테스트 또는 카나리 배포
+- 버전 관리
+- 롤백
+- 인시던트가 새로운 평가 사례가 되는 과정
 
-This sequence demonstrates that you can build, measure, and operate the system—not just draw boxes around an LLM.
+이 순서를 따르면 단지 LLM 주위에 상자를 그리는 데 그치지 않고, 시스템을 구축하고 측정하고 운영할 수 있음을 보여 줄 수 있습니다.
 
-## Production-readiness checklist
+## 프로덕션 준비도 체크리스트
 
-Use this checklist when reviewing an agent design.
+에이전트 설계를 검토할 때 이 체크리스트를 사용하세요.
 
-### Control flow
+### 제어 흐름
 
-- [ ] The runtime owns the loop.
-- [ ] Model outputs are parsed and validated.
-- [ ] Step, time, token, and cost limits exist.
-- [ ] Repeated actions are detected.
-- [ ] Cancellation and fallback behavior are defined.
+- [ ] 런타임이 루프를 소유한다.
+- [ ] 모델 출력을 파싱하고 검증한다.
+- [ ] 단계, 시간, 토큰, 비용 한도가 있다.
+- [ ] 반복되는 액션을 감지한다.
+- [ ] 취소와 폴백 동작이 정의되어 있다.
 
-### Tools and actions
+### 도구와 액션
 
-- [ ] Only allowlisted tools can execute.
-- [ ] Arguments pass schema and business validation.
-- [ ] Authorization is checked immediately before execution.
-- [ ] Timeouts and retryable failures are classified.
-- [ ] Mutations use idempotency protection.
-- [ ] Consequential actions require bound approval.
+- [ ] 허용 목록에 있는 도구만 실행할 수 있다.
+- [ ] 인자가 스키마 검증과 비즈니스 검증을 통과한다.
+- [ ] 실행 직전에 인가를 확인한다.
+- [ ] 타임아웃과 재시도 가능한 실패를 분류한다.
+- [ ] 변경 작업에 멱등성 보호를 적용한다.
+- [ ] 중대한 액션에는 해당 액션에 결부된 승인이 필요하다.
 
-### Context and memory
+### 컨텍스트와 메모리
 
-- [ ] Context is selected within a token budget.
-- [ ] Durable memory has a write policy.
-- [ ] Stored facts include provenance and timestamps.
-- [ ] Stale or contradictory memory can be corrected.
-- [ ] User and tenant boundaries are enforced.
+- [ ] 토큰 예산 안에서 컨텍스트를 선별한다.
+- [ ] 영구 메모리에 쓰기 정책이 있다.
+- [ ] 저장된 사실에 출처와 타임스탬프가 포함된다.
+- [ ] 오래되거나 모순된 메모리를 정정할 수 있다.
+- [ ] 사용자 및 테넌트 경계를 강제한다.
 
 ### RAG
 
-- [ ] Retrieval is evaluated separately from generation.
-- [ ] Document permissions apply during retrieval.
-- [ ] Relevance thresholds and abstention are defined.
-- [ ] Citations are checked against retrieved evidence.
-- [ ] Index freshness and ingestion failures are monitored.
+- [ ] 검색을 생성과 분리해 평가한다.
+- [ ] 검색 시 문서 권한을 적용한다.
+- [ ] 관련성 임계값과 답변 보류 기준이 정의되어 있다.
+- [ ] 인용을 검색된 근거와 대조한다.
+- [ ] 인덱스 최신성과 수집 실패를 모니터링한다.
 
-### Evals and safety
+### 평가와 안전
 
-- [ ] The eval set represents real usage and known failures.
-- [ ] Final answers and trajectories are both tested.
-- [ ] Prompt injection and permission cases are included.
-- [ ] Model judges are calibrated against human labels.
-- [ ] Critical regressions block release.
+- [ ] 평가 세트가 실제 사용 양상과 알려진 실패를 대표한다.
+- [ ] 최종 답변과 궤적을 모두 테스트한다.
+- [ ] 프롬프트 인젝션과 권한 사례를 포함한다.
+- [ ] 심판 모델을 사람의 레이블에 맞춰 보정한다.
+- [ ] 치명적인 회귀가 있으면 릴리스를 차단한다.
 
-### Observability
+### 관측 가능성
 
-- [ ] Runs and steps have correlation IDs.
-- [ ] Model, prompt, tool, and data versions are recorded.
-- [ ] Tool status, retries, latency, tokens, and cost are measurable.
-- [ ] Secrets and sensitive data are redacted.
-- [ ] Failed runs can be replayed safely.
+- [ ] 실행과 단계에 상관관계 ID가 있다.
+- [ ] 모델, 프롬프트, 도구, 데이터 버전을 기록한다.
+- [ ] 도구 상태, 재시도, 지연 시간, 토큰, 비용을 측정할 수 있다.
+- [ ] 비밀 정보와 민감 데이터를 마스킹한다.
+- [ ] 실패한 실행을 안전하게 재현할 수 있다.
 
-## Common interview mistakes
+## 흔한 면접 실수
 
-### Treating the model as the runtime
+### 모델을 런타임으로 취급하기
 
-Saying “the model calls the API” hides the actual architecture. The model requests an action; application code validates and executes it.
+“모델이 API를 호출한다”라는 말은 실제 아키텍처를 가립니다. 모델은 액션을 요청하고, 애플리케이션 코드가 이를 검증하고 실행합니다.
 
-### Using prompts as the only guardrail
+### 프롬프트를 유일한 가드레일로 사용하기
 
-Prompts cannot enforce authorization, transaction limits, tenant boundaries, or approval requirements. Those controls belong in deterministic code.
+프롬프트로는 인가, 거래 한도, 테넌트 경계, 승인 요건을 강제할 수 없습니다. 이러한 통제는 결정론적 코드에 있어야 합니다.
 
-### Retrying every failure
+### 모든 실패를 재시도하기
 
-Invalid input and denied permissions do not become valid through repetition. Retry only errors that are temporary and safe to repeat.
+유효하지 않은 입력이나 거부된 권한은 반복한다고 유효해지지 않습니다. 일시적이고 반복해도 안전한 오류만 재시도하세요.
 
-### Saying RAG prevents hallucination
+### RAG가 환각을 막아 준다고 말하기
 
-RAG supplies evidence. It does not guarantee that evidence is relevant, complete, fresh, or correctly used.
+RAG는 근거를 제공할 뿐입니다. 그 근거가 관련 있고, 완전하고, 최신이며, 올바르게 사용된다는 보장은 없습니다.
 
-### Calling the full transcript “memory”
+### 전체 대화 기록을 “메모리”라고 부르기
 
-A growing transcript is context accumulation. A memory system needs retention, retrieval, update, expiry, and deletion policies.
+계속 늘어나는 대화 기록은 컨텍스트가 누적된 것입니다. 메모리 시스템에는 보존, 검색, 갱신, 만료, 삭제 정책이 필요합니다.
 
-### Evaluating only the final answer
+### 최종 답변만 평가하기
 
-An agent may produce a correct answer after taking an unsafe or expensive path. Evaluate tool calls, arguments, policy decisions, retries, and step count.
+에이전트는 안전하지 않거나 비용이 많이 드는 경로를 거치고도 올바른 답을 낼 수 있습니다. 도구 호출, 인자, 정책 결정, 재시도, 단계 수를 평가하세요.
 
-### Adding multi-agent architecture too early
+### 멀티 에이전트 아키텍처를 너무 일찍 도입하기
 
-Multiple agents add coordination, shared-state, evaluation, latency, and debugging complexity. Use them only when role separation creates measurable value.
+멀티 에이전트는 조율, 공유 상태, 평가, 지연 시간, 디버깅의 복잡성을 더합니다. 역할 분리가 측정 가능한 가치를 만들 때만 사용하세요.
 
-### Ignoring operations
+### 운영을 무시하기
 
-Production answers should explain how failures are traced, replayed, alerted on, and converted into regression tests.
+프로덕션을 다루는 답변이라면 실패를 어떻게 추적하고, 재현하고, 알림을 보내고, 회귀 테스트로 전환하는지 설명해야 합니다.
 
-## FAQ
+## 자주 묻는 질문
 
-### Do I need to know a specific agent framework?
+### 특정 에이전트 프레임워크를 알아야 하나요?
 
-No. Framework familiarity can help with implementation, but interviews usually reveal whether you understand control flow, validation, retrieval, evaluation, and safety beneath the abstraction.
+아니요. 프레임워크에 익숙하면 구현에 도움이 되지만, 면접에서는 대개 추상화 아래의 제어 흐름, 검증, 검색, 평가, 안전을 이해하는지가 드러납니다.
 
-### Is data structures and algorithms preparation still useful?
+### 자료구조와 알고리즘 준비는 여전히 유용한가요?
 
-Yes. Many companies still evaluate conventional coding and system design. This repository covers the additional agentic AI layer rather than replacing general engineering preparation.
+예. 많은 회사가 여전히 일반적인 코딩과 시스템 설계를 평가합니다. 이 저장소는 일반 엔지니어링 준비를 대체하는 것이 아니라 그 위에 더해지는 에이전틱 AI 영역을 다룹니다.
 
-### Should I memorize model-provider APIs?
+### 모델 제공사의 API를 외워야 하나요?
 
-Know the common concepts—messages, structured outputs, tool schemas, streaming, token limits, and retries—but prioritize transferable design reasoning over one provider's current method names.
+메시지, 구조화된 출력, 도구 스키마, 스트리밍, 토큰 한도, 재시도와 같은 공통 개념은 알아 두세요. 다만 특정 제공사의 현재 메서드 이름보다 어디에나 적용할 수 있는 설계 추론을 우선하세요.
 
-### How much Python do I need?
+### Python은 어느 정도 알아야 하나요?
 
-You should be comfortable writing clear functions, data structures, error handling, tests, and simple asynchronous or API-oriented code. The examples here intentionally use basic Python.
+명확한 함수, 자료구조, 오류 처리, 테스트, 간단한 비동기 코드나 API 중심 코드를 무리 없이 작성할 수 있어야 합니다. 이곳의 예제는 의도적으로 기본적인 Python만 사용합니다.
 
-### What is the best project to discuss in an interview?
+### 면접에서 이야기하기 가장 좋은 프로젝트는 무엇인가요?
 
-Use a project where you can explain a concrete user goal, architecture, failure you observed, metric you improved, and tradeoff you made. A small measured system is stronger than a large demo you cannot evaluate.
+구체적인 사용자 목표, 아키텍처, 직접 관찰한 실패, 개선한 지표, 선택한 트레이드오프를 설명할 수 있는 프로젝트를 고르세요. 평가할 수 없는 큰 데모보다 측정된 작은 시스템이 더 설득력 있습니다.
 
-### How do I know I am ready?
+### 준비가 되었는지 어떻게 알 수 있나요?
 
-You are ready when you can:
+다음을 할 수 있다면 준비가 된 것입니다.
 
-- Explain every topic without framework jargon
-- Implement a bounded tool-using loop
-- Diagnose a RAG failure using retrieval metrics
-- Define offline and online evals
-- Draw safety and permission boundaries
-- Walk through a failed run using traces
-- Design a complete system and defend its tradeoffs
+- 프레임워크 용어 없이 모든 주제를 설명하기
+- 도구를 사용하는 제한된 루프 구현하기
+- 검색 지표로 RAG 실패 진단하기
+- 오프라인 및 온라인 평가 정의하기
+- 안전 및 권한 경계 그리기
+- 트레이스를 이용해 실패한 실행을 단계별로 설명하기
+- 완전한 시스템을 설계하고 그 트레이드오프를 방어하기
 
-## Hands-on practice
+## 실습
 
-This repository provides the roadmap, explanations, questions, and small examples. For LeetCode-style coding problems around agent loops, tool calling, memory, RAG, evals, guardrails, and observability, continue with [AgenticPrep](https://www.agenticprep.io/).
+이 저장소는 로드맵, 설명, 질문, 작은 예제를 제공합니다. 에이전트 루프, 도구 호출, 메모리, RAG, 평가, 가드레일, 관측 가능성을 다루는 LeetCode 스타일의 코딩 문제는 [AgenticPrep](https://www.agenticprep.io/)에서 이어서 풀어 볼 수 있습니다.
 
-## Contributing
+## 기여하기
 
-Corrections, additional questions, real-world failure cases, diagrams, and small examples are welcome.
+오류 수정, 추가 질문, 실제 실패 사례, 다이어그램, 작은 예제를 환영합니다.
 
-Before contributing:
+기여하기 전에 다음을 확인하세요.
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md).
-- Keep explanations framework-neutral where possible.
-- Include failure modes and tradeoffs.
-- Add tests for executable examples.
-- Do not copy material from paid courses, books, blogs, or interview platforms.
+- [CONTRIBUTING.md](CONTRIBUTING.md)를 읽습니다.
+- 가능한 한 프레임워크 중립적으로 설명합니다.
+- 실패 양상과 트레이드오프를 포함합니다.
+- 실행 가능한 예제에는 테스트를 추가합니다.
+- 유료 강의, 책, 블로그, 면접 플랫폼의 자료를 복사하지 않습니다.
 
-## License
+## 라이선스
 
-Licensed under the [MIT License](LICENSE).
+[MIT 라이선스](LICENSE)에 따라 배포됩니다.

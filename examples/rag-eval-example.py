@@ -1,4 +1,4 @@
-"""A small retrieval evaluation harness using lexical overlap."""
+"""어휘 중첩을 이용한 작은 검색 평가 하네스."""
 
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ def tokenize(text: str) -> set[str]:
 
 
 def retrieve(query: str, documents: list[Document], k: int = 2) -> list[Document]:
-    """Rank documents by shared query terms.
+    """쿼리와 공유하는 단어 수로 문서의 순위를 매긴다.
 
-    Production retrieval normally uses embeddings, keyword indexes, rerankers,
-    or a hybrid. Lexical overlap keeps this example dependency-free.
+    프로덕션 검색은 보통 임베딩, 키워드 인덱스, 리랭커 또는 이들의 조합을
+    사용한다. 이 예제는 외부 의존성을 없애기 위해 어휘 중첩을 사용한다.
     """
     query_terms = tokenize(query)
     ranked = sorted(
@@ -53,7 +53,7 @@ def is_grounded(
     cited_source_ids: set[str],
     retrieved_source_ids: set[str],
 ) -> bool:
-    """A citation is grounded only if every cited source was retrieved."""
+    """인용된 모든 출처가 실제로 검색된 경우에만 근거가 있는 인용으로 본다."""
     return cited_source_ids <= retrieved_source_ids
 
 

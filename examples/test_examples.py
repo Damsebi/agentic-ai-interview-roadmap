@@ -1,4 +1,4 @@
-"""Behavior tests for the dependency-free roadmap examples."""
+"""외부 의존성이 없는 로드맵 예제의 동작 테스트."""
 
 from __future__ import annotations
 

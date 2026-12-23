@@ -1,126 +1,126 @@
-# Agentic AI Interview Roadmap
+# 에이전틱 AI 면접 로드맵
 
-Use this roadmap to move from basic agent control flow to production system design. Advance when you can explain a concept, implement a small version, and identify its failure modes.
+이 로드맵을 따라 기본적인 에이전트 제어 흐름에서 프로덕션 시스템 설계까지 나아가세요. 개념을 설명하고, 작은 버전을 구현하고, 실패 양상을 짚을 수 있을 때 다음 단계로 넘어갑니다.
 
-## Level 1: Foundations
+## 레벨 1: 기초
 
-### Understand
+### 이해하기
 
-- The boundary between an LLM and the application runtime
-- The Thought → Action → Observation loop
-- Tool calls as structured requests, not direct model execution
-- Final-answer and maximum-step stop conditions
-- Context-window limits
-- Basic retrieve-then-generate RAG
+- LLM과 애플리케이션 런타임의 경계
+- 생각(Thought) → 행동(Action) → 관찰(Observation) 루프
+- 모델이 직접 실행하는 것이 아니라 구조화된 요청인 도구 호출
+- 최종 답변과 최대 단계 수에 의한 중지 조건
+- 컨텍스트 윈도의 한계
+- 검색 후 생성하는 기본 RAG
 
-### Practice
+### 연습하기
 
-- Explain a ReAct loop without naming a framework.
-- Run [`simple-agent-loop.py`](examples/simple-agent-loop.py).
-- Add a second read-only tool.
-- Explain why retrieved context can reduce but not eliminate hallucination.
+- 프레임워크 이름을 언급하지 않고 ReAct 루프를 설명합니다.
+- [`simple-agent-loop.py`](examples/simple-agent-loop.py)를 실행합니다.
+- 두 번째 읽기 전용 도구를 추가합니다.
+- 검색된 컨텍스트가 환각을 줄일 수는 있어도 없앨 수는 없는 이유를 설명합니다.
 
-### Ready to advance when
+### 다음 단계로 넘어갈 준비가 된 상태
 
-You can draw a minimal agent loop, identify who executes tools, and name at least three ways the loop can terminate.
+최소한의 에이전트 루프를 그리고, 도구를 누가 실행하는지 밝히고, 루프가 종료되는 방식을 세 가지 이상 말할 수 있습니다.
 
-Read: [Agent loops](topics/agent-loops.md), [Tool calling](topics/tool-calling.md), and [RAG](topics/rag.md).
+읽을거리: [에이전트 루프](topics/agent-loops.md), [도구 호출](topics/tool-calling.md), [RAG](topics/rag.md).
 
-## Level 2: Practical agent design
+## 레벨 2: 실용적인 에이전트 설계
 
-### Understand
+### 이해하기
 
-- Clear tool names, descriptions, and JSON schemas
-- Argument validation before execution
-- Retryable versus permanent failures
-- Idempotency for mutating operations
-- Short-term context versus durable memory
-- Chunking, hybrid retrieval, reranking, and relevance thresholds
-- When an agent should ask for clarification
+- 명확한 도구 이름, 설명, JSON 스키마
+- 실행 전 인자 검증
+- 재시도 가능한 실패와 영구적 실패
+- 변경 작업의 멱등성
+- 단기 컨텍스트와 영구 메모리
+- 청킹, 하이브리드 검색, 리랭킹, 관련성 임계값
+- 에이전트가 추가 설명을 요청해야 하는 시점
 
-### Practice
+### 연습하기
 
-- Run [`tool-retry-example.py`](examples/tool-retry-example.py).
-- Design a `send_email` tool with a preview and idempotency key.
-- Write a memory policy that separates session state from durable facts.
-- Debug a RAG pipeline that retrieves plausible but irrelevant chunks.
+- [`tool-retry-example.py`](examples/tool-retry-example.py)를 실행합니다.
+- 미리보기와 멱등성 키를 갖춘 `send_email` 도구를 설계합니다.
+- 세션 상태와 영구적인 사실을 분리하는 메모리 정책을 작성합니다.
+- 그럴듯하지만 관련 없는 청크를 검색하는 RAG 파이프라인을 디버깅합니다.
 
-### Ready to advance when
+### 다음 단계로 넘어갈 준비가 된 상태
 
-You can describe validation, retry, and fallback behavior for every external call and defend what your system stores as memory.
+모든 외부 호출의 검증, 재시도, 폴백 동작을 설명하고, 시스템이 무엇을 메모리로 저장하는지 그 근거를 제시할 수 있습니다.
 
-Read: [Tool calling](topics/tool-calling.md), [Memory](topics/memory.md), and [RAG](topics/rag.md).
+읽을거리: [도구 호출](topics/tool-calling.md), [메모리](topics/memory.md), [RAG](topics/rag.md).
 
-## Level 3: Production readiness
+## 레벨 3: 프로덕션 준비
 
-### Understand
+### 이해하기
 
-- Golden datasets and regression suites
-- Final-answer, retrieval, and trajectory evaluation
-- LLM-as-judge limitations and calibration
-- Least-privilege tool access
-- Prompt injection through retrieved or tool-returned content
-- Human approval for consequential actions
-- Structured logs, traces, replay, cost, and latency
+- 골든 데이터셋과 회귀 테스트 모음
+- 최종 답변, 검색, 궤적 평가
+- LLM 심판(LLM-as-judge)의 한계와 보정
+- 최소 권한 도구 접근
+- 검색되거나 도구가 반환한 콘텐츠를 통한 프롬프트 인젝션
+- 중대한 액션에 대한 사람의 승인
+- 구조화된 로그, 트레이스, 재현, 비용, 지연 시간
 
-### Practice
+### 연습하기
 
-- Run [`rag-eval-example.py`](examples/rag-eval-example.py).
-- Define success metrics for a customer-support agent.
-- Add an approval boundary around a risky tool.
-- Design a trace that explains every model and tool step.
-- Create an incident checklist for an agent that took the wrong action.
+- [`rag-eval-example.py`](examples/rag-eval-example.py)를 실행합니다.
+- 고객 지원 에이전트의 성공 지표를 정의합니다.
+- 위험한 도구에 승인 경계를 추가합니다.
+- 모든 모델 및 도구 단계를 설명하는 트레이스를 설계합니다.
+- 잘못된 액션을 수행한 에이전트를 위한 인시던트 체크리스트를 만듭니다.
 
-### Ready to advance when
+### 다음 단계로 넘어갈 준비가 된 상태
 
-You can define offline and online measurements, show how unsafe actions are blocked, and explain how an engineer would debug a failed run.
+오프라인 및 온라인 측정을 정의하고, 안전하지 않은 액션이 어떻게 차단되는지 보여 주고, 엔지니어가 실패한 실행을 어떻게 디버깅할지 설명할 수 있습니다.
 
-Read: [Evals](topics/evals.md), [Guardrails](topics/guardrails.md), and [Observability](topics/observability.md).
+읽을거리: [평가](topics/evals.md), [가드레일](topics/guardrails.md), [관측 가능성](topics/observability.md).
 
-## Level 4: System design and interview synthesis
+## 레벨 4: 시스템 설계와 면접 종합
 
-### Understand
+### 이해하기
 
-- When deterministic workflows are better than open-ended agents
-- Single-agent versus multi-agent tradeoffs
-- Synchronous versus asynchronous execution
-- Model, retrieval, and tool fallback strategies
-- Rollout, shadow testing, canaries, and rollback
-- Cost, latency, reliability, and safety budgets
+- 결정론적 워크플로가 개방형 에이전트보다 나은 경우
+- 단일 에이전트와 멀티 에이전트의 트레이드오프
+- 동기 실행과 비동기 실행
+- 모델, 검색, 도구의 폴백 전략
+- 롤아웃, 섀도 테스트, 카나리 배포, 롤백
+- 비용, 지연 시간, 신뢰성, 안전 예산
 
-### Practice
+### 연습하기
 
-Design one complete system, such as:
+다음과 같은 완전한 시스템 하나를 설계합니다.
 
-- A customer-support resolution agent
-- A research assistant with cited sources
-- A coding agent that can read and modify a repository
-- A financial assistant that drafts but cannot execute transactions
+- 고객 지원 문제 해결 에이전트
+- 출처를 인용하는 리서치 어시스턴트
+- 저장소를 읽고 수정할 수 있는 코딩 에이전트
+- 거래 초안은 작성하지만 실행은 할 수 없는 금융 어시스턴트
 
-For the design, specify:
+설계에는 다음을 명시합니다.
 
-1. Inputs, outputs, and success criteria
-2. Components and trust boundaries
-3. State and memory lifecycle
-4. Tool permissions and approval points
-5. Failure handling and fallbacks
-6. Offline evals and online metrics
-7. Logs and traces required for debugging
-8. Cost and latency constraints
+1. 입력, 출력, 성공 기준
+2. 구성 요소와 신뢰 경계
+3. 상태와 메모리의 생명주기
+4. 도구 권한과 승인 지점
+5. 실패 처리와 폴백
+6. 오프라인 평가와 온라인 지표
+7. 디버깅에 필요한 로그와 트레이스
+8. 비용과 지연 시간 제약
 
-### Ready for interviews when
+### 면접을 볼 준비가 된 상태
 
-You can communicate a simple baseline first, add complexity only when justified, and connect every architectural choice to a measurable requirement or failure mode.
+단순한 기준 설계를 먼저 전달하고, 정당한 이유가 있을 때만 복잡성을 더하며, 모든 아키텍처 선택을 측정 가능한 요구사항이나 실패 양상과 연결할 수 있습니다.
 
-Test yourself with the [advanced question bank](questions/advanced.md).
+[고급 질문 은행](questions/advanced.md)으로 스스로를 점검해 보세요.
 
-## Suggested four-week sequence
+## 권장 4주 일정
 
-| Week | Focus | Deliverable |
+| 주차 | 초점 | 결과물 |
 |---|---|---|
-| 1 | Agent loops and tool calling | Build and explain a bounded tool-using loop |
-| 2 | Memory and RAG | Design context policy and evaluate retrieval |
-| 3 | Evals, guardrails, observability | Create a production-readiness checklist |
-| 4 | System design and mock interviews | Present two end-to-end architectures |
+| 1 | 에이전트 루프와 도구 호출 | 도구를 사용하는 제한된 루프를 구현하고 설명하기 |
+| 2 | 메모리와 RAG | 컨텍스트 정책을 설계하고 검색을 평가하기 |
+| 3 | 평가, 가드레일, 관측 가능성 | 프로덕션 준비도 체크리스트 만들기 |
+| 4 | 시스템 설계와 모의 면접 | 엔드투엔드 아키텍처 두 개 발표하기 |
 
-Adjust the pace to your background. The important part is producing evidence—code, diagrams, eval cases, and design explanations—not merely reading definitions.
+자신의 배경에 맞게 속도를 조절하세요. 중요한 것은 정의를 읽는 데 그치지 않고 코드, 다이어그램, 평가 사례, 설계 설명과 같은 증거를 만드는 것입니다.

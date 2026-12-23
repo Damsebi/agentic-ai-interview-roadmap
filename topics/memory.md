@@ -1,64 +1,64 @@
-# Memory and Context
+# 메모리와 컨텍스트
 
-Memory is the policy for retaining, retrieving, and expiring information across steps or sessions. A context window is model input; it is not automatically a reliable memory system.
+메모리는 여러 단계나 세션에 걸쳐 정보를 보존하고, 검색하고, 만료시키는 정책입니다. 컨텍스트 윈도는 모델의 입력이며, 그 자체로 신뢰할 수 있는 메모리 시스템이 되는 것은 아닙니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- Short-term context versus durable memory
-- Token-budget and context-selection strategy
-- Summarization and retrieval tradeoffs
-- Memory write policy and user consent
-- Staleness, provenance, deletion, and privacy
-- How memory errors affect agent behavior
+- 단기 컨텍스트와 영구 메모리의 차이
+- 토큰 예산과 컨텍스트 선별 전략
+- 요약과 검색의 트레이드오프
+- 메모리 쓰기 정책과 사용자 동의
+- 정보의 노후화, 출처, 삭제, 프라이버시
+- 메모리 오류가 에이전트의 동작에 미치는 영향
 
-## Core concepts
+## 핵심 개념
 
-- **Working memory:** current messages, scratchpad, and task state.
-- **Long-term memory:** durable facts stored outside the model context.
-- **Summarization:** compress older context while accepting information loss.
-- **Retrieval:** select relevant past facts instead of loading everything.
-- **Write policy:** decide what is worth storing and with what provenance.
-- **TTL and invalidation:** expire or update stale facts.
+- **작업 메모리:** 현재 메시지, 스크래치패드, 작업 상태입니다.
+- **장기 메모리:** 모델 컨텍스트 밖에 저장되는 영구적인 사실입니다.
+- **요약:** 정보 손실을 감수하고 오래된 컨텍스트를 압축합니다.
+- **검색:** 모든 것을 불러오는 대신 관련 있는 과거 사실을 선택합니다.
+- **쓰기 정책:** 무엇을 저장할 가치가 있는지, 어떤 출처 정보와 함께 저장할지 결정합니다.
+- **TTL과 무효화:** 오래된 사실을 만료시키거나 갱신합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### What is the difference between context and memory?
+### 컨텍스트와 메모리의 차이는 무엇인가요?
 
-Context is the information sent to the model for one inference. Memory is the broader system that decides what to store, retrieve, summarize, update, and delete before constructing that context.
+컨텍스트는 한 번의 추론을 위해 모델에 보내는 정보입니다. 메모리는 그 컨텍스트를 구성하기 전에 무엇을 저장하고, 검색하고, 요약하고, 갱신하고, 삭제할지 결정하는 더 넓은 시스템입니다.
 
-### What should an agent store as long-term memory?
+### 에이전트는 무엇을 장기 메모리로 저장해야 하나요?
 
-Store durable, useful facts with a clear source and expected lifetime, such as an explicitly stated preference. Avoid storing temporary observations, inferred sensitive attributes, or unverified model output.
+사용자가 명시적으로 밝힌 선호처럼 출처와 예상 수명이 분명하고, 오래 유효하며 유용한 사실을 저장합니다. 일시적인 관찰, 추론한 민감 속성, 검증되지 않은 모델 출력은 저장하지 않습니다.
 
-### How do you prevent memory pollution?
+### 메모리 오염을 어떻게 방지하나요?
 
-Use a write gate that validates provenance, confidence, scope, consent, and expiry. Separate user-provided facts from model inferences, support corrections, and evaluate retrieval for stale or contradictory memories.
+출처, 신뢰도, 범위, 동의, 만료를 검증하는 쓰기 게이트를 사용합니다. 사용자가 제공한 사실과 모델의 추론을 분리하고, 정정을 지원하며, 오래되거나 모순된 메모리가 검색되는지 평가합니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Treating the full conversation transcript as memory
-- Persisting temporary or incorrect observations
-- Retrieving semantically similar but irrelevant facts
-- Summaries remove constraints or attribution
-- Old preferences override newer instructions
-- Cross-user memory leakage
-- No deletion or correction path
+- 전체 대화 기록을 메모리로 취급함
+- 일시적이거나 잘못된 관찰을 영구 저장함
+- 의미상 비슷하지만 관련 없는 사실을 검색함
+- 요약 과정에서 제약이나 출처 표시가 사라짐
+- 오래된 선호가 더 새로운 지시를 덮어씀
+- 사용자 간에 메모리가 유출됨
+- 삭제나 정정 경로가 없음
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Separate session state from durable storage.
-- [ ] Define what may be written and by whom.
-- [ ] Store source, timestamp, scope, and confidence.
-- [ ] Set retention and deletion rules.
-- [ ] Retrieve only task-relevant memories.
-- [ ] Resolve contradictions predictably.
-- [ ] Protect tenant and user boundaries.
-- [ ] Evaluate both memory writes and retrievals.
+- [ ] 세션 상태와 영구 저장소를 분리한다.
+- [ ] 무엇을 누가 쓸 수 있는지 정의한다.
+- [ ] 출처, 타임스탬프, 범위, 신뢰도를 저장한다.
+- [ ] 보존 및 삭제 규칙을 정한다.
+- [ ] 작업과 관련된 메모리만 검색한다.
+- [ ] 모순을 예측 가능한 방식으로 해결한다.
+- [ ] 테넌트와 사용자 경계를 보호한다.
+- [ ] 메모리 쓰기와 검색을 모두 평가한다.
 
-## Related resources
+## 관련 자료
 
 - [RAG](rag.md)
-- [Guardrails](guardrails.md)
-- [Intermediate questions](../questions/intermediate.md)
+- [가드레일](guardrails.md)
+- [중급 질문](../questions/intermediate.md)
 
-For deeper learning and coding practice, see [Memory and context on AgenticPrep](https://www.agenticprep.io/curriculum/memory).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 메모리와 컨텍스트](https://www.agenticprep.io/curriculum/memory)를 참고하세요.

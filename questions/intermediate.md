@@ -1,67 +1,67 @@
-# Intermediate Agentic AI Interview Questions
+# 중급 에이전틱 AI 면접 질문
 
-Use these questions to practice implementation decisions and failure handling.
+구현 결정과 실패 처리를 연습하는 질문입니다.
 
-## 1. How should an agent handle invalid tool arguments?
+## 1. 에이전트는 유효하지 않은 도구 인자를 어떻게 처리해야 하나요?
 
-**Answer:** Validate arguments before execution and return a structured error identifying correctable fields. Give the agent a small correction budget, but stop repeated invalid calls and never bypass runtime validation.
+**답변:** 실행 전에 인자를 검증하고, 수정할 수 있는 필드를 알려 주는 구조화된 오류를 반환합니다. 에이전트에 소규모의 수정 기회를 주되, 유효하지 않은 호출이 반복되면 중단하고 런타임 검증은 절대 우회하지 않습니다.
 
-**What this tests:** Schema enforcement and bounded recovery.
+**평가 포인트:** 스키마 강제와 한계를 둔 복구를 봅니다.
 
-**Follow-up:** Which validation belongs in JSON Schema, and which belongs in business logic?
+**후속 질문:** 어떤 검증을 JSON 스키마에 두고, 어떤 검증을 비즈니스 로직에 두어야 하나요?
 
-## 2. When should a tool call be retried?
+## 2. 도구 호출은 언제 재시도해야 하나요?
 
-**Answer:** Retry transient errors such as timeouts or rate limits when the operation is safe to repeat. Do not retry invalid input, permission denial, or permanent business errors without changing the request.
+**답변:** 작업을 반복해도 안전하다면 타임아웃이나 속도 제한 같은 일시적 오류를 재시도합니다. 유효하지 않은 입력, 권한 거부, 영구적인 비즈니스 오류는 요청을 바꾸지 않은 채 재시도하지 않습니다.
 
-**What this tests:** Error classification and idempotency.
+**평가 포인트:** 오류 분류와 멱등성을 봅니다.
 
-## 3. How do you prevent duplicate side effects during retries?
+## 3. 재시도 중 중복된 부수 효과를 어떻게 방지하나요?
 
-**Answer:** Use idempotency keys, deduplication records, or transactional uniqueness constraints. Bind the key to the intended operation and return the original result for repeated requests.
+**답변:** 멱등성 키, 중복 제거 기록, 트랜잭션 차원의 고유성 제약을 사용합니다. 키를 의도한 작업에 결부하고, 반복된 요청에는 원래 결과를 반환합니다.
 
-**What this tests:** Safe mutation design.
+**평가 포인트:** 안전한 변경 작업 설계를 봅니다.
 
-## 4. When should an agent ask the user for clarification?
+## 4. 에이전트는 언제 사용자에게 추가 설명을 요청해야 하나요?
 
-**Answer:** Ask when required information is missing and guessing would materially change correctness, cost, or safety. Do not ask when a safe default is explicit or the missing value can be retrieved reliably.
+**답변:** 필요한 정보가 없고, 추측하면 정확성·비용·안전에 중대한 차이가 생길 때 묻습니다. 안전한 기본값이 명시되어 있거나 누락된 값을 신뢰성 있게 조회할 수 있다면 묻지 않습니다.
 
-**What this tests:** Product judgment and uncertainty handling.
+**평가 포인트:** 제품에 대한 판단력과 불확실성 처리를 봅니다.
 
-## 5. How would you design a memory write policy?
+## 5. 메모리 쓰기 정책을 어떻게 설계하겠습니까?
 
-**Answer:** Store only durable, useful information with source, scope, timestamp, consent, and expiry. Separate user statements from model inference and provide correction and deletion paths.
+**답변:** 오래 유효하고 유용한 정보만 출처, 범위, 타임스탬프, 동의, 만료와 함께 저장합니다. 사용자의 진술과 모델의 추론을 분리하고, 정정과 삭제 경로를 제공합니다.
 
-**What this tests:** Memory quality, privacy, and lifecycle design.
+**평가 포인트:** 메모리 품질, 프라이버시, 생명주기 설계를 봅니다.
 
-## 6. How do you debug a RAG system returning irrelevant chunks?
+## 6. 관련 없는 청크를 반환하는 RAG 시스템을 어떻게 디버깅하나요?
 
-**Answer:** Inspect query rewriting, filters, chunk boundaries, candidate scores, and reranker output. Measure retrieval recall and relevance on labeled queries before changing the generation prompt.
+**답변:** 쿼리 재작성, 필터, 청크 경계, 후보 점수, 리랭커 출력을 점검합니다. 생성 프롬프트를 바꾸기 전에 레이블이 달린 쿼리로 검색 재현율과 관련성을 측정합니다.
 
-**What this tests:** Pipeline decomposition and metric-driven debugging.
+**평가 포인트:** 파이프라인 분해와 지표 기반 디버깅을 봅니다.
 
-## 7. When is hybrid retrieval useful?
+## 7. 하이브리드 검색은 언제 유용한가요?
 
-**Answer:** Combine lexical and vector retrieval when queries include both exact identifiers and semantic intent. Hybrid search often improves recall across mixed query types, but it should be justified by eval results.
+**답변:** 쿼리에 정확한 식별자와 의미적 의도가 함께 포함될 때 어휘 검색과 벡터 검색을 결합합니다. 하이브리드 검색은 여러 유형이 섞인 쿼리에서 재현율을 높이는 경우가 많지만, 평가 결과로 정당화해야 합니다.
 
-**What this tests:** Retrieval tradeoffs rather than blind use of embeddings.
+**평가 포인트:** 임베딩을 무작정 쓰지 않고 검색의 트레이드오프를 따지는지 봅니다.
 
-## 8. How would you evaluate a customer-support agent?
+## 8. 고객 지원 에이전트를 어떻게 평가하겠습니까?
 
-**Answer:** Measure resolution correctness, policy compliance, required tool use, escalation quality, unsupported claims, latency, cost, and customer outcomes. Evaluate both the final response and action trace.
+**답변:** 해결의 정확성, 정책 준수, 필수 도구 사용, 에스컬레이션 품질, 근거 없는 주장, 지연 시간, 비용, 고객 성과를 측정합니다. 최종 응답과 액션 트레이스를 모두 평가합니다.
 
-**What this tests:** Multi-dimensional evaluation design.
+**평가 포인트:** 다차원적인 평가 설계를 봅니다.
 
-## 9. How do you protect a tool-using agent from prompt injection?
+## 9. 도구를 사용하는 에이전트를 프롬프트 인젝션으로부터 어떻게 보호하나요?
 
-**Answer:** Treat external content as untrusted data, enforce tool permissions independently of prompts, validate every action, isolate credentials, and require approval for consequential operations.
+**답변:** 외부 콘텐츠를 신뢰할 수 없는 데이터로 취급하고, 프롬프트와 독립적으로 도구 권한을 강제하고, 모든 액션을 검증하고, 자격 증명을 격리하고, 중대한 작업에는 승인을 요구합니다.
 
-**What this tests:** Defense in depth and trust boundaries.
+**평가 포인트:** 심층 방어와 신뢰 경계를 봅니다.
 
-## 10. What belongs in an agent trace?
+## 10. 에이전트 트레이스에는 무엇이 들어가야 하나요?
 
-**Answer:** Record run and step IDs, versioned model and prompt, selected action, validated arguments, authorization decision, tool result or error, retries, tokens, cost, and timing—with sensitive data redacted.
+**답변:** 실행 ID와 단계 ID, 버전이 명시된 모델과 프롬프트, 선택된 액션, 검증된 인자, 인가 결정, 도구 결과나 오류, 재시도, 토큰, 비용, 시간을 기록하고 민감 데이터는 마스킹합니다.
 
-**What this tests:** Debuggability and privacy-aware observability.
+**평가 포인트:** 디버깅 용이성과 프라이버시를 고려한 관측 가능성을 봅니다.
 
-Next: [Advanced questions](advanced.md) or review the [topic guides](../README.md#topic-guides).
+다음: [고급 질문](advanced.md)으로 이동하거나 [주제별 가이드](../README.md#주제별-가이드)를 복습하세요.

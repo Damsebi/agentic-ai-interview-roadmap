@@ -1,65 +1,65 @@
-# Retrieval-Augmented Generation
+# 검색 증강 생성(RAG)
 
-Retrieval-augmented generation (RAG) finds external evidence at query time and supplies it to a model. It can improve freshness and attribution, but only when retrieval and grounding are measured.
+검색 증강 생성(RAG)은 쿼리 시점에 외부 근거를 찾아 모델에 제공합니다. 최신성과 출처 표시를 개선할 수 있지만, 검색과 근거성을 측정할 때만 그렇습니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- Chunking and indexing choices
-- Keyword, vector, and hybrid retrieval
-- Reranking and relevance thresholds
-- Query rewriting and metadata filters
-- Citation grounding and abstention
-- Retrieval and answer evaluation
+- 청킹과 인덱싱 방식의 선택
+- 키워드, 벡터, 하이브리드 검색
+- 리랭킹과 관련성 임계값
+- 쿼리 재작성과 메타데이터 필터
+- 인용의 근거성과 답변 보류
+- 검색 평가와 답변 평가
 
-## Core concepts
+## 핵심 개념
 
-- **Chunking:** split documents into useful retrieval units with metadata.
-- **Candidate retrieval:** optimize recall using keyword, vector, or hybrid search.
-- **Reranking:** apply a more precise scorer to a smaller candidate set.
-- **Grounding:** require claims to be supported by retrieved evidence.
-- **Abstention:** say there is insufficient evidence below a quality threshold.
-- **Freshness:** version, timestamp, and invalidate indexed content.
+- **청킹:** 문서를 메타데이터가 딸린 유용한 검색 단위로 나눕니다.
+- **후보 검색:** 키워드, 벡터, 하이브리드 검색으로 재현율을 최적화합니다.
+- **리랭킹:** 더 작은 후보 집합에 더 정밀한 채점기를 적용합니다.
+- **근거성(Grounding):** 주장이 검색된 근거로 뒷받침되도록 요구합니다.
+- **답변 보류(Abstention):** 품질 임계값에 못 미치면 근거가 부족하다고 말합니다.
+- **최신성:** 인덱싱된 콘텐츠에 버전과 타임스탬프를 부여하고 무효화합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### Why can RAG still hallucinate?
+### RAG를 써도 환각이 발생할 수 있는 이유는 무엇인가요?
 
-Retrieval may return irrelevant, conflicting, incomplete, or stale evidence. The model may also ignore the evidence or add unsupported claims. RAG changes the available context; it does not guarantee grounded generation.
+검색이 관련 없거나, 상충하거나, 불완전하거나, 오래된 근거를 반환할 수 있습니다. 모델이 근거를 무시하거나 뒷받침되지 않는 주장을 덧붙일 수도 있습니다. RAG는 사용할 수 있는 컨텍스트를 바꿀 뿐, 근거에 기반한 생성을 보장하지 않습니다.
 
-### How do you debug irrelevant retrieval?
+### 관련 없는 검색 결과를 어떻게 디버깅하나요?
 
-Inspect the query, filters, chunk boundaries, candidate scores, and reranker output. Measure recall at K on labeled queries before tuning generation prompts. Compare keyword, vector, and hybrid baselines.
+쿼리, 필터, 청크 경계, 후보 점수, 리랭커 출력을 점검합니다. 생성 프롬프트를 튜닝하기 전에 레이블이 달린 쿼리로 Recall at K를 측정합니다. 키워드, 벡터, 하이브리드 기준선을 비교합니다.
 
-### What metrics matter for RAG?
+### RAG에서 중요한 지표는 무엇인가요?
 
-Measure retrieval recall, precision or relevance at K, ranking quality, citation correctness, grounded answer quality, abstention quality, latency, and cost. Segment results by query type and data source.
+검색 재현율, K개 결과의 정밀도 또는 관련성, 순위 품질, 인용의 정확성, 근거에 기반한 답변의 품질, 답변 보류의 품질, 지연 시간, 비용을 측정합니다. 쿼리 유형과 데이터 출처별로 결과를 나누어 봅니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Chunks split required context across boundaries
-- Embedding search misses identifiers or exact phrases
-- Too many chunks dilute relevant evidence
-- Metadata filters exclude correct documents
-- Retrieved text contains prompt injection
-- Citations point to sources that do not support the claim
-- The index serves deleted or outdated content
+- 필요한 맥락이 청크 경계에서 잘림
+- 임베딩 검색이 식별자나 정확한 문구를 놓침
+- 너무 많은 청크가 관련 근거를 희석함
+- 메타데이터 필터가 올바른 문서를 제외함
+- 검색된 텍스트에 프롬프트 인젝션이 들어 있음
+- 인용이 주장을 뒷받침하지 않는 출처를 가리킴
+- 인덱스가 삭제되었거나 오래된 콘텐츠를 제공함
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Preserve source, section, timestamp, and access metadata.
-- [ ] Establish a simple lexical baseline.
-- [ ] Evaluate candidate retrieval separately from generation.
-- [ ] Add reranking only when metrics justify it.
-- [ ] Enforce document-level authorization.
-- [ ] Define relevance and abstention thresholds.
-- [ ] Validate citations against retrieved sources.
-- [ ] Monitor index freshness and ingestion failures.
+- [ ] 출처, 섹션, 타임스탬프, 접근 권한 메타데이터를 보존한다.
+- [ ] 단순한 어휘 검색 기준선을 마련한다.
+- [ ] 후보 검색을 생성과 분리해 평가한다.
+- [ ] 지표가 정당화할 때만 리랭킹을 추가한다.
+- [ ] 문서 수준의 인가를 강제한다.
+- [ ] 관련성 임계값과 답변 보류 임계값을 정의한다.
+- [ ] 인용을 검색된 출처와 대조해 검증한다.
+- [ ] 인덱스 최신성과 수집 실패를 모니터링한다.
 
-## Related resources
+## 관련 자료
 
-- [RAG evaluation example](../examples/rag-eval-example.py)
-- [Evals](evals.md)
-- [Memory](memory.md)
-- [Intermediate questions](../questions/intermediate.md)
+- [RAG 평가 예제](../examples/rag-eval-example.py)
+- [평가](evals.md)
+- [메모리](memory.md)
+- [중급 질문](../questions/intermediate.md)
 
-For deeper learning and coding practice, see [RAG on AgenticPrep](https://www.agenticprep.io/curriculum/rag).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 RAG](https://www.agenticprep.io/curriculum/rag)를 참고하세요.

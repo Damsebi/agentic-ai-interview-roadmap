@@ -1,64 +1,64 @@
-# Observability
+# 관측 가능성
 
-Observability makes an agent run explainable through structured events, traces, metrics, and replayable inputs. It is required to debug failures that cross model, retrieval, and tool boundaries.
+관측 가능성은 구조화된 이벤트, 트레이스, 지표, 재현 가능한 입력을 통해 에이전트 실행을 설명할 수 있게 만듭니다. 모델, 검색, 도구의 경계를 넘나드는 실패를 디버깅하려면 반드시 필요합니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- What to record for each model and tool step
-- Correlation IDs and distributed traces
-- Cost, token, latency, and reliability metrics
-- Privacy-aware logging
-- Replay and incident debugging
-- Turning production failures into eval cases
+- 각 모델 및 도구 단계에서 무엇을 기록할지
+- 상관관계 ID와 분산 트레이스
+- 비용, 토큰, 지연 시간, 신뢰성 지표
+- 프라이버시를 고려한 로깅
+- 재현과 인시던트 디버깅
+- 프로덕션 실패를 평가 사례로 전환하는 방법
 
-## Core concepts
+## 핵심 개념
 
-- **Run trace:** a causally ordered record of decisions, calls, and results.
-- **Structured event:** machine-queryable fields rather than unstructured text.
-- **Correlation ID:** connect user request, model calls, retrieval, and tools.
-- **Redaction:** remove secrets and sensitive data before storage.
-- **Replay:** rerun captured inputs with controlled dependencies.
-- **Operational metric:** aggregate success, error, latency, cost, and policy events.
+- **실행 트레이스:** 결정, 호출, 결과를 인과 순서대로 정리한 기록입니다.
+- **구조화된 이벤트:** 비정형 텍스트가 아니라 기계가 질의할 수 있는 필드입니다.
+- **상관관계 ID:** 사용자 요청, 모델 호출, 검색, 도구를 서로 연결합니다.
+- **마스킹:** 저장하기 전에 비밀 정보와 민감 데이터를 제거합니다.
+- **재현(Replay):** 통제된 의존성으로 캡처한 입력을 다시 실행합니다.
+- **운영 지표:** 성공, 오류, 지연 시간, 비용, 정책 이벤트를 집계합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### What should you log for a tool call?
+### 도구 호출에서 무엇을 로그로 남겨야 하나요?
 
-Record run and step IDs, tool name, validated argument metadata, authorization decision, start and end time, status, normalized error class, retry count, and result size. Redact secrets and sensitive values.
+실행 ID와 단계 ID, 도구 이름, 검증된 인자의 메타데이터, 인가 결정, 시작 및 종료 시각, 상태, 정규화된 오류 분류, 재시도 횟수, 결과 크기를 기록합니다. 비밀 정보와 민감한 값은 마스킹합니다.
 
-### How would you debug a wrong agent action?
+### 에이전트의 잘못된 액션을 어떻게 디버깅하겠습니까?
 
-Start with the failed run trace. Check the context and tool catalog shown to the model, the selected action, validation and policy decisions, tool result, and subsequent state. Reproduce with a replay or mocked dependency.
+실패한 실행의 트레이스에서 시작합니다. 모델에 제시된 컨텍스트와 도구 목록, 선택된 액션, 검증 및 정책 결정, 도구 결과, 이후 상태를 확인합니다. 재현 실행이나 모킹한 의존성으로 문제를 다시 일으켜 봅니다.
 
-### Which metrics belong on an agent dashboard?
+### 에이전트 대시보드에는 어떤 지표가 있어야 하나요?
 
-Track task success, escalation and abstention, tool errors, invalid calls, policy blocks, step count, latency percentiles, tokens, cost, and model or retrieval fallbacks. Segment by workflow and version.
+작업 성공, 에스컬레이션과 답변 보류, 도구 오류, 유효하지 않은 호출, 정책 차단, 단계 수, 지연 시간 백분위수, 토큰, 비용, 모델 또는 검색 폴백을 추적합니다. 워크플로와 버전별로 나누어 봅니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Logging only the final answer
-- No shared run ID across services
-- Traces store credentials or personal data
-- Model, prompt, tool, or index versions are missing
-- Sampling removes rare safety failures
-- Retries hide the original error
-- Incidents are fixed without adding regression cases
+- 최종 답변만 로그로 남김
+- 서비스 간에 공유되는 실행 ID가 없음
+- 트레이스에 자격 증명이나 개인 데이터가 저장됨
+- 모델, 프롬프트, 도구, 인덱스 버전이 누락됨
+- 샘플링 때문에 드문 안전 실패가 사라짐
+- 재시도가 원래 오류를 가림
+- 회귀 사례를 추가하지 않고 인시던트를 수정함
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Assign run and step identifiers.
-- [ ] Capture model, prompt, tool, and data versions.
-- [ ] Record validation and policy decisions.
-- [ ] Track latency, tokens, cost, and retries.
-- [ ] Redact or hash sensitive fields.
-- [ ] Preserve high-severity safety events.
-- [ ] Support controlled replay.
-- [ ] Convert incidents into eval fixtures.
+- [ ] 실행과 단계에 식별자를 부여한다.
+- [ ] 모델, 프롬프트, 도구, 데이터 버전을 기록한다.
+- [ ] 검증 및 정책 결정을 기록한다.
+- [ ] 지연 시간, 토큰, 비용, 재시도를 추적한다.
+- [ ] 민감한 필드를 마스킹하거나 해시한다.
+- [ ] 심각도가 높은 안전 이벤트를 보존한다.
+- [ ] 통제된 재현을 지원한다.
+- [ ] 인시던트를 평가용 픽스처로 전환한다.
 
-## Related resources
+## 관련 자료
 
-- [Agent loops](agent-loops.md)
-- [Evals](evals.md)
-- [Advanced questions](../questions/advanced.md)
+- [에이전트 루프](agent-loops.md)
+- [평가](evals.md)
+- [고급 질문](../questions/advanced.md)
 
-For deeper learning and coding practice, see [Observability on AgenticPrep](https://www.agenticprep.io/curriculum/observability).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 관측 가능성](https://www.agenticprep.io/curriculum/observability)을 참고하세요.

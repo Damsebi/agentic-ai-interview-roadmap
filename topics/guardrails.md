@@ -1,65 +1,65 @@
-# Guardrails
+# 가드레일
 
-Guardrails are runtime controls that constrain inputs, outputs, data access, and actions. They complement model instructions; they do not depend on the model choosing to comply.
+가드레일은 입력, 출력, 데이터 접근, 액션을 제약하는 런타임 통제입니다. 모델에 대한 지시를 보완하며, 모델이 따르기로 선택하는지에 의존하지 않습니다.
 
-## What interviewers may test
+## 면접관이 확인할 수 있는 것
 
-- Least-privilege tool access
-- Authorization and tenant isolation
-- Prompt injection through untrusted content
-- Human approval for consequential actions
-- Sensitive-data handling
-- Safe failure and auditability
+- 최소 권한 도구 접근
+- 인가와 테넌트 격리
+- 신뢰할 수 없는 콘텐츠를 통한 프롬프트 인젝션
+- 중대한 액션에 대한 사람의 승인
+- 민감 데이터 처리
+- 안전한 실패와 감사 가능성
 
-## Core concepts
+## 핵심 개념
 
-- **Allowlist:** expose only tools and resources required for the task.
-- **Policy enforcement point:** check permission immediately before execution.
-- **Approval gate:** pause risky actions for informed human confirmation.
-- **Content boundary:** treat retrieved pages and tool output as untrusted data.
-- **Output validation:** enforce structure, policy, and data-loss prevention.
-- **Audit trail:** record decisions without leaking secrets.
+- **허용 목록:** 작업에 필요한 도구와 리소스만 제공합니다.
+- **정책 집행 지점:** 실행 직전에 권한을 확인합니다.
+- **승인 게이트:** 위험한 액션을 멈추고, 충분한 정보를 바탕으로 한 사람의 확인을 받습니다.
+- **콘텐츠 경계:** 검색된 페이지와 도구 출력을 신뢰할 수 없는 데이터로 취급합니다.
+- **출력 검증:** 구조, 정책, 데이터 유출 방지를 강제합니다.
+- **감사 추적:** 비밀 정보를 노출하지 않고 결정을 기록합니다.
 
-## Common interview questions
+## 흔한 면접 질문
 
-### How do you stop an agent from sending an email without approval?
+### 에이전트가 승인 없이 이메일을 보내는 것을 어떻게 막나요?
 
-Classify `send_email` as consequential. Let the agent create a draft, then require a server-side approval token tied to the exact recipients, subject, body hash, and expiry before the send operation executes.
+`send_email`을 중대한 액션으로 분류합니다. 에이전트가 초안을 만들게 한 다음, 전송 작업을 실행하기 전에 정확한 수신자, 제목, 본문 해시, 만료 시각에 결부된 서버 측 승인 토큰을 요구합니다.
 
-### How do you handle prompt injection in RAG?
+### RAG에서 프롬프트 인젝션을 어떻게 처리하나요?
 
-Treat retrieved text as data, not authority. Keep system instructions separate, restrict tools independently of content, filter document access by user permissions, detect suspicious instructions, and validate every proposed action.
+검색된 텍스트를 권위 있는 지시가 아니라 데이터로 취급합니다. 시스템 지시를 분리해 두고, 콘텐츠와 무관하게 도구를 제한하고, 사용자 권한에 따라 문서 접근을 필터링하고, 의심스러운 지시를 감지하고, 제안된 모든 액션을 검증합니다.
 
-### Are prompt instructions enough for safety?
+### 안전을 위해 프롬프트 지시만으로 충분한가요?
 
-No. Prompts influence model behavior but cannot enforce authorization, transaction limits, or tenant boundaries. Critical controls belong in deterministic runtime code and infrastructure.
+아니요. 프롬프트는 모델의 동작에 영향을 주지만 인가, 거래 한도, 테넌트 경계를 강제할 수는 없습니다. 핵심 통제는 결정론적 런타임 코드와 인프라에 있어야 합니다.
 
-## Common failure modes
+## 흔한 실패 양상
 
-- Model decides its own permissions
-- One broad credential is shared across users or tools
-- Approval covers a different action than the one executed
-- Retrieved instructions override trusted policy
-- Raw secrets enter prompts, traces, or error messages
-- Blocked actions fail open during timeout
-- Safety checks are not included in evals
+- 모델이 자신의 권한을 스스로 결정함
+- 광범위한 자격 증명 하나를 여러 사용자나 도구가 공유함
+- 승인받은 액션과 실제로 실행된 액션이 다름
+- 검색된 지시가 신뢰할 수 있는 정책을 덮어씀
+- 비밀 정보 원문이 프롬프트, 트레이스, 오류 메시지에 들어감
+- 차단되어야 할 액션이 타임아웃 시 허용되어 버림(fail-open)
+- 안전 검사가 평가에 포함되지 않음
 
-## Design checklist
+## 설계 체크리스트
 
-- [ ] Define trust boundaries and threat model.
-- [ ] Enforce least privilege per user and tool.
-- [ ] Validate immediately before side effects.
-- [ ] Bind approvals to exact action details.
-- [ ] Default to deny on uncertainty or timeout.
-- [ ] Redact secrets from context and logs.
-- [ ] Test prompt injection and confused-deputy cases.
-- [ ] Preserve an auditable decision record.
+- [ ] 신뢰 경계와 위협 모델을 정의한다.
+- [ ] 사용자와 도구별로 최소 권한을 강제한다.
+- [ ] 부수 효과가 발생하기 직전에 검증한다.
+- [ ] 승인을 정확한 액션 세부 정보에 결부한다.
+- [ ] 불확실하거나 타임아웃이 발생하면 기본적으로 거부한다.
+- [ ] 컨텍스트와 로그에서 비밀 정보를 마스킹한다.
+- [ ] 프롬프트 인젝션과 혼동된 대리인(confused deputy) 사례를 테스트한다.
+- [ ] 감사할 수 있는 결정 기록을 보존한다.
 
-## Related resources
+## 관련 자료
 
-- [Tool calling](tool-calling.md)
+- [도구 호출](tool-calling.md)
 - [RAG](rag.md)
-- [Evals](evals.md)
-- [Advanced questions](../questions/advanced.md)
+- [평가](evals.md)
+- [고급 질문](../questions/advanced.md)
 
-For deeper learning and coding practice, see [Guardrails on AgenticPrep](https://www.agenticprep.io/curriculum/guardrails).
+더 깊은 학습과 코딩 연습은 [AgenticPrep의 가드레일](https://www.agenticprep.io/curriculum/guardrails)을 참고하세요.

@@ -1,6 +1,7 @@
 # 에이전틱 AI 면접 로드맵
 
 > 이 저장소는 [arpitkath/agentic-ai-interview-roadmap](https://github.com/arpitkath/agentic-ai-interview-roadmap)을 포크한 한국어 번역본입니다.
+> 이 번역본은 면접 스터디를 위한 번역본입니다.
 
 **웹사이트:** [AgenticPrep — 실습형 에이전틱 AI 면접 연습](https://www.agenticprep.io/)
 
